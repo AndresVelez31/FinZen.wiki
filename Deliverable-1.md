@@ -8,59 +8,13 @@ This document details the core foundation for Deliverable 1 of the **FinZen** Pe
 
 The system is modeled around **four core domain entities**:
 
-```mermaid
-erDiagram
-    USER ||--o{ ACCOUNT : owns
-    USER ||--o{ ACTIVITY : creates
-    USER ||--o{ TRANSACTION : executes
-    ACCOUNT ||--o{ TRANSACTION : registers
-    ACTIVITY ||--o{ TRANSACTION : categorizes
+<img width="542" height="582" alt="Diagrama de Clases (Desarrollo Web) drawio (1)" src="https://github.com/user-attachments/assets/5b0509d0-7cbf-4f0c-9e46-ad683c25c6e8" />
 
-    USER {
-        string id PK
-        string name
-        string email
-        string password
-        string role "admin | user"
-        boolean active
-        string createdAt
-        string updatedAt
-    }
-
-    ACCOUNT {
-        string id PK
-        string userId FK
-        string type "checking | savings | cash | digital"
-        string accountNumber
-        string bank
-        number initialBalance
-    }
-
-    ACTIVITY {
-        string id PK
-        string userId FK
-        string name
-        string color
-        string type "expense | savings"
-        number targetAmount
-    }
-
-    TRANSACTION {
-        string id PK
-        string userId FK
-        string accountId FK
-        string activityId FK
-        string type "income | expense"
-        number amount
-        string date
-        string description
-    }
-```
 
 ### Entity Contracts
 
 1. **User**: Represents authentication, identity, and role-based permissions (`admin` vs `user`).
-2. **Account**: Financial buckets (Bank accounts, Cash wallets, Digital wallets) with an `initialBalance` and dynamically computed current balance.
+2. **Account**: Financial buckets (Bank accounts, Cash wallets, Digital wallets) with an `balance` and dynamically computed current balance.
 3. **Activity**: Financial category / bucket with color tagging, type (`expense` or `savings`), and target budgeting amounts.
 4. **Transaction**: Individual financial movement linking an account and an activity with a signed amount, date, and description.
 
