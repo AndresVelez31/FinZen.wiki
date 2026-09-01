@@ -22,20 +22,19 @@ The system is modeled around **four core domain entities**:
 
 ## 2. Application Scope & Pages Catalogue
 
-The application features **9 structured routes / views**:
-
 | # | Route | View Component | Access Role | Description |
 |---|---|---|---|---|
-| 1 | `/login` | `LoginView.vue` | Public | Authentication with email & password |
-| 2 | `/` | `DashboardView.vue` | User / Admin | Overview: net balance, metric cards, 6-month trend chart, recent movements |
-| 3 | `/transactions` | `TransactionsView.vue` | User / Admin | Transactions table with combined filtering (type, account, month) and actions |
-| 4 | `/transactions/new` | `TransactionFormView.vue` | User / Admin | Form to record new transactions |
-| 5 | `/transactions/:id/edit` | `TransactionFormView.vue` | User / Admin | Form to modify existing transactions |
-| 6 | `/accounts` | `AccountsView.vue` | User / Admin | Accounts summary with real-time balance calculations |
-| 7 | `/accounts/new` | `AccountFormView.vue` | User / Admin | Form to create a new financial account |
-| 8 | `/reports` | `ReportsView.vue` | User / Admin | Interactive Chart.js analytics by category, trend, and period |
-| 9 | `/activities` | `ActivitiesView.vue` | **Admin Only** | Administrative CRUD for expense/savings categories |
-| 10 | `/users` | `UsersView.vue` | **Admin Only** | Administrative user directory, role switcher, and activation toggle |
+| 1 | `/login` | `LoginView.vue` | Public | Authentication with email and password |
+| 2 | `/` | `DashboardView.vue` | User / Admin | Financial overview, KPIs, six-month expense trend, and recent transactions |
+| 3 | `/transactions` | `TransactionsView.vue` | User / Admin | Transaction listing with reusable filters |
+| 4 | `/transactions/new` | `TransactionFormView.vue` | User / Admin | Create transaction |
+| 5 | `/transactions/:id/edit` | `TransactionFormView.vue` | User / Admin | Edit transaction |
+| 6 | `/accounts` | `AccountsIndexView.vue` | User / Admin | Account listing with calculated current balances |
+| 7 | `/accounts/new` | `AccountFormView.vue` | User / Admin | Create account |
+| 8 | `/accounts/:id/edit` | `AccountFormView.vue` | User / Admin | Edit account |
+| 9 | `/reports` | `ReportsView.vue` | User / Admin | Financial reports and Chart.js analytics |
+| 10 | `/activities` | `ActivitiesIndexView.vue` | Admin Only | Activity/category administration |
+| 11 | `/users` | `UsersIndexView.vue` | Admin Only | User administration, roles, and activation |
 
 ---
 
@@ -79,10 +78,21 @@ FinZen is built as a **Single Page Application (SPA)** with **Client-Side Render
 ## 4. Reusable Components & Route Guards
 
 ### Reusable UI Components
-- **`TablaGenerica.vue`**: Configurable table component accepting dynamic `columns` and `rows` props with `#actions` scoped slot. Reused in Transactions, Activities, and Users views.
-- **`SelectorFiltro.vue`**: Generic dropdown/select filter with `v-model` support. Reused in Transactions and Reports.
-- **`GraficoChart.vue`**: Chart.js wrapper handling canvas lifecycle and responsive re-rendering. Reused in Dashboard and Reports.
-- **`StatCard.vue`**: Visual metric card for financial KPIs. Reused in Dashboard and Reports.
+
+- `GenericTable.vue`  
+  Generic table component supporting dynamic columns, rows, loading state, empty state,
+  scoped cell slots, and an optional `#actions` slot.
+
+- `SelectorFilter.vue`  
+  Reusable select component implementing Vue `v-model` through `modelValue` and
+  `update:modelValue`. Options use the `{ label: string; value: string }` contract.
+
+- `ChartGraphic.vue`  
+  Reusable Chart.js wrapper used to render analytical charts without introducing
+  financial or domain-specific logic into the component.
+
+- `StatCard.vue`  
+  Reusable metric card used by Dashboard, Reports, and other summary views.
 
 ### Route Guards
 - **Authentication Guard**: Unauthenticated users visiting private routes are intercepted and redirected to `/login`.
