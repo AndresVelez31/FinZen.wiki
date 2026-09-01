@@ -607,6 +607,7 @@ GenericTable.vue
 SelectorFilter.vue
 StatCard.vue
 ChartGraphic.vue
+RadialProgress.vue
 ```
 
 Shared components receive data from Views and are responsible only for presentation.
@@ -629,7 +630,18 @@ Displays metrics
 ChartGraphic
       ↓
 Renders charts
+
+RadialProgress
+      ↓
+Renders a gauge-style radial progress chart
 ```
+
+`RadialProgress.vue` wraps **ApexCharts** (via `vue3-apexcharts`) instead of Chart.js, since it
+offers a native radial-bar/gauge chart type that Chart.js does not. It is used for savings-goal
+completion in `ReportsView.vue` and takes a `value` (0-100), `label`, `color`, and `height` — it
+has no knowledge of Activities or savings targets, the parent View computes the percentage.
+This makes ApexCharts the project's second JavaScript visual library, alongside the mandatory
+Chart.js.
 
 Shared components must not contain domain-specific business logic.
 
