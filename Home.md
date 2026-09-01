@@ -48,6 +48,7 @@ Service
 Store
   ↓
 localStorage
+```
 
 ---
 
