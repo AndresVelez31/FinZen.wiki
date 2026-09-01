@@ -8,16 +8,15 @@ This document defines the team's coding conventions, code formatting standards, 
 
 | Category | Convention | Pattern | Example |
 |---|---|---|---|
-| **Classes / Services** | PascalCase | `[Domain]Service` | `TransactionService`, `AccountService` |
-| **Interfaces** | PascalCase | `[Domain]Interface` | `TransactionInterface`, `UserInterface` |
-| **DTOs** | PascalCase | `[Action][Domain]DTO` | `CreateTransactionDTO`, `UpdateAccountDTO` |
-| **Vue Views** | PascalCase | `[Domain][Action]View.vue` | `DashboardView.vue`, `TransactionsIndexView.vue` |
-| **Vue Components** | PascalCase | `[Name].vue` | `TablaGenerica.vue`, `StatCard.vue` |
-| **Stores** | camelCase | `[domain]store.ts` | `transactionstore.ts`, `userstore.ts` |
-| **Seeders** | camelCase | `[domain]seeder.ts` | `transactionseeder.ts`, `accountseeder.ts` |
-| **Variables / Properties** | camelCase | `[description]` | `selectedTransaction`, `totalBalance` |
-| **Functions / Methods** | camelCase | `[verb][Noun]` | `formatToCOP()`, `getTransactions()` |
-| **Constants (domain)** | camelCase | `[description]` | `transactionSeedData` |
+| Classes / Services | PascalCase | `[Domain]Service` | `TransactionService`, `AccountService` |
+| Interfaces | PascalCase | `[Domain]Interface` | `TransactionInterface`, `UserInterface` |
+| DTOs | PascalCase | `[Action][Domain]DTO` | `CreateTransactionDTO`, `UpdateAccountDTO` |
+| Vue Views | PascalCase | `[Domain][Action]View.vue` | `DashboardView.vue`, `AccountsIndexView.vue` |
+| Vue Components | PascalCase | `[Name].vue` | `GenericTable.vue`, `StatCard.vue`, `SelectorFilter.vue` |
+| Stores | camelCase | `[domain]store.ts` | `transactionstore.ts`, `userstore.ts` |
+| Seeders | camelCase | `[domain]seeder.ts` | `transactionseeder.ts`, `accountseeder.ts` |
+| Variables / Properties | camelCase | descriptive name | `currentUser`, `monthlyExpenses` |
+| Functions / Methods | camelCase | `[verb][Noun]` | `getTransactions()`, `toggleUserActive()` |
 
 ---
 
