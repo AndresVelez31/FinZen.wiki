@@ -16,16 +16,40 @@
 
 ## Project Documentation
 
-Explore the complete architecture and standards documentation across the following pages:
+Explore the complete FinZen documentation:
 
-1. **[Deliverable 1 — Base Architecture & Scope](Deliverable-1)**  
-   Contains the core domain model (User, Account, Activity, Transaction), layered system architecture, pages catalogue, seeders, and reusable components.
+1. **Deliverable 1 — Base Architecture & Scope**  
+   Defines the domain model, layered architecture, application routes, persistence strategy,
+   seeders, reusable components, and navigation guards.
 
-2. **[Coding Style Guide](Coding-Style-Guide)**  
-   Defines coding standards, naming conventions, formatting guidelines (Prettier), and linter rules (ESLint / TypeScript).
+2. **Deliverable 2 — Functional Implementation**  
+   Documents the implemented authentication flow, dashboard, account management,
+   administrative user management, reusable shared components, and Service-based data access.
 
-3. **[Programming Rules](Programming-Rules)**  
-   Essential architectural and coding rules categorized by layer (Router, Views, Services, Stores, Components, DTOs, Interfaces, and Environment variables).
+3. **Coding Style Guide**  
+   Defines TypeScript, Vue, naming, formatting, import, linting, and clean-code conventions.
+
+4. **Programming Rules**  
+   Defines mandatory architecture rules for Router, Views, Services, Stores, Components,
+   Interfaces, DTOs, and environment configuration.
+
+5. **Architecture Decisions**  
+   Detailed implementation decisions are maintained in `docs/decisions/`.
+
+---
+
+## Architecture Summary
+
+FinZen is a Vue 3 Single Page Application following a layered architecture:
+
+```text
+View
+  ↓
+Service
+  ↓
+Store
+  ↓
+localStorage
 
 ---
 
