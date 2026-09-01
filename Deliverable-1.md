@@ -1,166 +1,166 @@
-# Entregable — FinZen
+# Deliverable — FinZen
 
-Esta página presenta los cuatro elementos principales correspondientes al entregable del proyecto:
+This page presents the four main elements required for the project deliverable:
 
-1. Logo del equipo.
-2. Modelo verbal definitivo.
-3. Diagrama de clases del dominio.
-4. Diagrama de arquitectura Front-end SPA.
+1. Team logo.
+2. Final verbal model.
+3. Domain class diagram.
+4. Front-end SPA architecture diagram.
 
 ---
 
-## 1. Logo del equipo
+## 1. Team Logo
 
 <p align="center">
   <img
-    src="URL_LOGO_FINZEN_TEAM"
-    alt="Logo FinZen Team"
+    src="URL_FINZEN_TEAM_LOGO"
+    alt="FinZen Team Logo"
     width="650"
   />
 </p>
 
-### Identidad del equipo
+### Team Identity
 
-El equipo adopta la identidad **FinZen Team**, manteniendo una relación visual con el proyecto
-desarrollado.
+The team adopts the identity **FinZen Team**, maintaining a visual relationship with the project being developed.
 
-El logo combina diferentes conceptos:
+The logo combines several concepts:
 
-- **Finanzas**, representadas mediante el símbolo monetario.
-- **Crecimiento financiero**, representado mediante la gráfica ascendente.
-- **Tecnología**, representada mediante los elementos de circuito.
-- **Equilibrio y organización**, representados mediante las formas orgánicas que acompañan el
-  símbolo principal.
+- **Finance**, represented through the monetary symbol.
+- **Financial growth**, represented through the upward trend line.
+- **Technology**, represented through circuit-inspired elements.
+- **Balance and organization**, represented through the organic shapes surrounding the main symbol.
 
-La identidad busca representar un equipo orientado al desarrollo de soluciones tecnológicas para la
-organización y análisis de información financiera.
+The identity represents a development team focused on building technological solutions for organizing and analyzing financial information.
 
 ---
 
-## 2. Modelo verbal definitivo
+## 2. Final Verbal Model
 
-### ¿Qué es FinZen?
+### What is FinZen?
 
-**FinZen** es una aplicación web tipo **Single Page Application (SPA)** orientada a la gestión de
-finanzas personales.
+**FinZen** is a **Single Page Application (SPA)** designed for personal finance management.
 
-Su propósito es permitir que una persona pueda registrar, organizar y analizar sus movimientos
-financieros desde una única aplicación, facilitando el seguimiento de ingresos, gastos, ahorros y
-saldos disponibles.
+Its purpose is to allow users to register, organize, and analyze their financial movements from a single application, making it easier to track income, expenses, savings, and available balances.
 
-El sistema permite representar diferentes fuentes de dinero mediante cuentas, clasificar los
-movimientos financieros mediante actividades y registrar transacciones asociadas a dichas cuentas y
-actividades.
+The system allows users to represent different sources of money through accounts, classify financial movements through activities, and register transactions associated with those accounts and activities.
 
-A partir de esta información, FinZen genera indicadores y visualizaciones que permiten al usuario
-comprender mejor su situación financiera.
+Based on this information, FinZen generates indicators and visualizations that help users better understand their financial situation.
 
-### Problema que busca resolver
+---
 
-La administración de las finanzas personales suele distribuirse entre diferentes medios como:
+### Problem to Solve
 
-- Aplicaciones bancarias.
-- Hojas de cálculo.
-- Notas personales.
-- Aplicaciones de billeteras digitales.
-- Registros manuales.
+Personal finances are often managed across multiple tools, such as:
 
-Esta fragmentación dificulta responder preguntas como:
+- Banking applications.
+- Spreadsheets.
+- Personal notes.
+- Digital wallet applications.
+- Manual records.
 
-- ¿Cuánto dinero tengo realmente disponible?
-- ¿Cuánto he gastado durante el mes?
-- ¿Cuánto dinero he recibido?
-- ¿En qué actividades estoy gastando más?
-- ¿Cómo han evolucionado mis gastos durante los últimos meses?
-- ¿Cuál es el saldo actual de cada una de mis cuentas?
+This fragmentation makes it difficult to answer questions such as:
 
-FinZen busca centralizar esta información dentro de una única aplicación.
+- How much money do I actually have available?
+- How much have I spent this month?
+- How much income have I received?
+- Which activities generate most of my expenses?
+- How have my expenses changed over the last few months?
+- What is the current balance of each account?
 
-### Objetivo general
+FinZen aims to centralize this information in a single application.
 
-Desarrollar una SPA que permita administrar información financiera personal mediante cuentas,
-actividades y transacciones, proporcionando herramientas de consulta, organización y análisis de
-los movimientos económicos del usuario.
+---
 
-### Alcance del proyecto
+### General Objective
 
-El alcance actual de FinZen comprende las siguientes funcionalidades.
+Develop a SPA that allows users to manage personal financial information through accounts, activities, and transactions, providing tools for consultation, organization, and analysis of financial movements.
 
-#### Autenticación
+---
 
-El sistema permite iniciar sesión mediante:
+### Project Scope
 
-- Correo electrónico.
-- Contraseña.
+The current FinZen scope includes the following functionality.
 
-Además, distingue entre dos roles:
+#### Authentication
+
+The system allows users to log in using:
+
+- Email.
+- Password.
+
+The application distinguishes between two roles:
 
 ```text
 user
 admin
 ```
 
-Los usuarios que se encuentran inactivos no pueden autenticarse.
+Inactive users are not allowed to authenticate.
 
-#### Gestión de cuentas
+---
 
-Cada usuario puede administrar diferentes cuentas financieras.
+#### Account Management
 
-Entre los tipos manejados se encuentran:
+Each user can manage different financial accounts.
 
-```text
-Cuenta corriente
-Cuenta de ahorros
-Efectivo
-Billetera digital
-Inversión
-```
-
-Las cuentas mantienen un saldo base y FinZen calcula dinámicamente su saldo actual teniendo en
-cuenta las transacciones asociadas.
-
-#### Gestión de actividades
-
-Las actividades permiten clasificar los movimientos financieros.
-
-Ejemplos:
+Supported account types include:
 
 ```text
-Alimentación
-Transporte
-Entretenimiento
-Servicios públicos
-Salud
-Ahorro
+Checking account
+Savings account
+Cash
+Digital wallet
+Investment
 ```
 
-Cada actividad puede contener información como:
+Accounts store a base balance, while FinZen dynamically calculates the current balance based on associated transactions.
 
-- Nombre.
-- Tipo.
+---
+
+#### Activity Management
+
+Activities represent categories used to classify financial movements.
+
+Examples include:
+
+```text
+Food
+Transportation
+Entertainment
+Utilities
+Health
+Savings
+```
+
+Each activity can contain information such as:
+
+- Name.
+- Type.
 - Color.
-- Monto objetivo.
+- Target amount.
 
-#### Gestión de transacciones
+---
 
-Una transacción representa un movimiento financiero.
+#### Transaction Management
 
-Cada transacción se relaciona con:
+A transaction represents a financial movement.
+
+Each transaction is associated with:
 
 ```text
-una cuenta
+one account
 +
-una actividad
+one activity
 ```
 
-y contiene información como:
+and contains information such as:
 
-- Tipo.
-- Monto.
-- Fecha.
-- Descripción.
+- Type.
+- Amount.
+- Date.
+- Description.
 
-Los tipos manejados permiten representar:
+The transaction types used by the system are:
 
 ```text
 income
@@ -168,112 +168,125 @@ expense
 savings
 ```
 
-#### Dashboard financiero
+---
 
-El Dashboard presenta un resumen de la situación financiera del usuario.
+#### Financial Dashboard
 
-Incluye:
+The Dashboard provides a summary of the user's financial situation.
 
-- Balance total.
-- Ingresos del mes.
-- Gastos del mes.
-- Cantidad de transacciones del mes.
-- Tendencia de gastos de los últimos seis meses.
-- Cinco transacciones más recientes.
+It includes:
 
-#### Reportes
+- Total balance.
+- Current-month income.
+- Current-month expenses.
+- Current-month transaction count.
+- Expense trend for the last six months.
+- Five most recent transactions.
 
-FinZen permite analizar la información financiera mediante indicadores y gráficos relacionados con:
+---
 
-- Ingresos.
-- Gastos.
-- Balance neto.
-- Gastos por actividad.
-- Tendencia financiera.
-- Periodos determinados.
+#### Reports
 
-#### Administración de usuarios
+FinZen provides financial analysis through indicators and charts related to:
 
-Los usuarios con rol:
+- Income.
+- Expenses.
+- Net balance.
+- Expenses by activity.
+- Financial trends.
+- Selected periods.
+
+---
+
+#### User Administration
+
+Users with the:
 
 ```text
 admin
 ```
 
-pueden administrar los usuarios registrados en la plataforma.
+role can manage registered users.
 
-Esto incluye:
+Administrative functionality includes:
 
-- Consultar usuarios.
-- Consultar correo.
-- Consultar rol.
-- Consultar estado.
-- Cambiar roles.
-- Activar usuarios.
-- Desactivar usuarios.
+- Viewing users.
+- Viewing email addresses.
+- Viewing roles.
+- Viewing active status.
+- Changing roles.
+- Activating users.
+- Deactivating users.
 
-### Actores involucrados
+---
 
-El sistema contempla principalmente dos actores.
+### Actors
 
-#### Usuario
+The system mainly defines two actors.
 
-Es la persona que utiliza FinZen para administrar su información financiera.
+#### User
 
-Puede:
+The User uses FinZen to manage personal financial information.
 
-- Iniciar sesión.
-- Consultar el Dashboard.
-- Administrar sus cuentas.
-- Registrar transacciones.
-- Consultar movimientos.
-- Consultar reportes.
-- Analizar su información financiera.
+A User can:
 
-#### Administrador
+- Log in.
+- View the Dashboard.
+- Manage accounts.
+- Register transactions.
+- View financial movements.
+- View reports.
+- Analyze financial information.
 
-El administrador puede realizar las operaciones generales del sistema y adicionalmente cuenta con
-funciones administrativas.
+---
 
-Puede:
+#### Administrator
 
-- Administrar usuarios.
-- Cambiar roles.
-- Activar o desactivar usuarios.
-- Administrar actividades.
-- Acceder a rutas administrativas.
+The Administrator has access to the regular system functionality and additional administrative features.
 
-### Beneficio de la propuesta
+An Administrator can:
 
-FinZen busca ofrecer una visión centralizada de las finanzas personales.
+- Manage users.
+- Change roles.
+- Activate or deactivate users.
+- Manage activities.
+- Access administrative routes.
 
-La información se relaciona de la siguiente manera:
+---
+
+### Benefits of the Proposal
+
+FinZen aims to provide a centralized view of personal finances.
+
+The information is related as follows:
 
 ```text
-Cuentas
+Accounts
    +
-Transacciones
+Transactions
    +
-Actividades
+Activities
    ↓
-Información financiera organizada
+Organized financial information
    ↓
-Indicadores y reportes
+Indicators and reports
 ```
 
-Los principales beneficios de la propuesta son:
+The main benefits are:
 
-- Mejor organización financiera.
-- Seguimiento de ingresos y gastos.
-- Visualización del saldo actual de las cuentas.
-- Clasificación de movimientos.
-- Análisis histórico mediante gráficos.
-- Centralización de la información financiera.
-- Mayor facilidad para identificar patrones de gasto.
+- Better financial organization.
+- Income and expense tracking.
+- Current account balance visualization.
+- Financial movement classification.
+- Historical analysis through charts.
+- Financial information centralization.
+- Easier identification of spending patterns.
 
-### Alcance técnico
+---
 
-FinZen está desarrollado como:
+### Technical Scope
+
+FinZen is developed as:
 
 ```text
 SPA
@@ -287,9 +300,9 @@ Vue Router
 Pinia
 ```
 
-En el alcance actual no existe un Backend/API remoto.
+The current project scope does not include a remote Backend/API.
 
-La aplicación mantiene su información mediante:
+The application stores its information through:
 
 ```text
 Pinia
@@ -297,23 +310,23 @@ Pinia
 localStorage
 ```
 
-Por tanto, la persistencia se realiza actualmente dentro del navegador.
+Therefore, persistence currently takes place inside the user's browser.
 
-Quedan fuera del alcance actual:
+The following features are outside the current scope:
 
-- Backend remoto.
-- Base de datos alojada en un servidor.
-- Sincronización entre dispositivos.
-- Integración automática con entidades bancarias.
-- Transferencias bancarias reales.
-- Procesamiento de pagos.
-- Autenticación mediante proveedores externos.
+- Remote Backend.
+- Server-side database.
+- Cross-device synchronization.
+- Automatic banking integration.
+- Real banking transfers.
+- Payment processing.
+- External authentication providers.
 
 ---
 
-## 3. Diagrama de clases
+## 3. Class Diagram
 
-El modelo de dominio de FinZen está compuesto por cuatro entidades principales:
+The FinZen domain model is composed of four main entities:
 
 ```text
 User
@@ -322,7 +335,7 @@ Activity
 Transaction
 ```
 
-### Diagrama de clases
+### Class Diagram
 
 ```mermaid
 classDiagram
@@ -377,7 +390,7 @@ classDiagram
     Activity "1" --> "0..*" Transaction : classifies
 ```
 
-### Relaciones del dominio
+### Domain Relationships
 
 #### User — Account
 
@@ -385,13 +398,15 @@ classDiagram
 User 1 ─────── 0..* Account
 ```
 
-Un usuario puede poseer múltiples cuentas.
+A User can own multiple Accounts.
 
-Cada cuenta pertenece a un usuario mediante:
+Each Account belongs to one User through:
 
 ```text
 Account.userId
 ```
+
+---
 
 #### User — Activity
 
@@ -399,13 +414,15 @@ Account.userId
 User 1 ─────── 0..* Activity
 ```
 
-Un usuario puede tener múltiples actividades.
+A User can own multiple Activities.
 
-Cada actividad pertenece a un usuario mediante:
+Each Activity belongs to one User through:
 
 ```text
 Activity.userId
 ```
+
+---
 
 #### Account — Transaction
 
@@ -413,13 +430,15 @@ Activity.userId
 Account 1 ─────── 0..* Transaction
 ```
 
-Una cuenta puede contener múltiples transacciones.
+An Account can contain multiple Transactions.
 
-La relación se establece mediante:
+The relationship is defined through:
 
 ```text
 Transaction.accountId
 ```
+
+---
 
 #### Activity — Transaction
 
@@ -427,15 +446,17 @@ Transaction.accountId
 Activity 1 ─────── 0..* Transaction
 ```
 
-Una actividad puede clasificar múltiples transacciones.
+An Activity can classify multiple Transactions.
 
-La relación se establece mediante:
+The relationship is defined through:
 
 ```text
 Transaction.activityId
 ```
 
-### Representación general
+---
+
+### General Domain Representation
 
 ```text
                  USER
@@ -449,46 +470,49 @@ Transaction.activityId
               TRANSACTION
 ```
 
+`Transaction` is the main financial movement entity and connects an Account with an Activity.
+
 ---
 
-## 4. Diagrama de arquitectura
+## 4. Architecture Diagram
 
-FinZen está desarrollado como una **Single Page Application (SPA)** utilizando Vue 3 y TypeScript.
+FinZen is developed as a **Single Page Application (SPA)** using Vue 3 and TypeScript.
 
-La arquitectura del Front-end mantiene una separación entre las diferentes responsabilidades del
-sistema.
+The Front-end architecture separates the different responsibilities of the application.
 
 <p align="center">
   <img
-    src="URL_DIAGRAMA_ARQUITECTURA_FINZEN"
-    alt="Diagrama de arquitectura Front-end FinZen"
+    src="URL_FINZEN_ARCHITECTURE_DIAGRAM"
+    alt="FinZen Front-end Architecture Diagram"
     width="1100"
   />
 </p>
 
-### Relación Cliente — Servidor
+---
 
-El cliente puede acceder a FinZen desde diferentes dispositivos:
+### Client — Server Relationship
+
+The client can access FinZen from different devices:
 
 ```text
-Computador
-Teléfono
+Desktop computer
+Mobile phone
 Tablet
 ```
 
-utilizando un navegador web.
+through a web browser.
 
-La comunicación inicial se realiza mediante:
+The initial communication follows:
 
 ```text
 HTTPS Request
       ↓
-Servidor
+Server
       ↓
 HTTPS Response
 ```
 
-El servidor entrega los archivos necesarios para ejecutar la SPA:
+The server delivers the files required to run the SPA:
 
 ```text
 HTML
@@ -497,23 +521,23 @@ JavaScript
 Assets
 ```
 
-Una vez cargada, la mayor parte de la ejecución ocurre dentro del navegador.
+Once the application is loaded, most of the execution takes place inside the browser.
 
-En el alcance actual no existe un Backend/API encargado de procesar la información financiera.
+The current project scope does not include a Backend/API responsible for processing financial data.
 
 ---
 
 ### Router
 
-La navegación de la SPA es administrada por:
+SPA navigation is managed by:
 
 ```text
 src/router/index.ts
 ```
 
-Vue Router determina qué View debe renderizarse dependiendo de la URL solicitada.
+Vue Router determines which View must be rendered according to the requested URL.
 
-Ejemplos:
+Examples:
 
 ```text
 /
@@ -532,20 +556,20 @@ Ejemplos:
         → UsersIndexView.vue
 ```
 
-Además, el Router aplica los controles de:
+The Router also applies:
 
 ```text
-Autenticación
-Autorización por rol
+Authentication
+Role-based authorization
 ```
 
 ---
 
 ### View Layer
 
-Las Views representan las diferentes páginas de FinZen.
+Views represent the different application pages.
 
-Ejemplos:
+Examples:
 
 ```text
 LoginView.vue
@@ -557,26 +581,26 @@ ActivitiesIndexView.vue
 UsersIndexView.vue
 ```
 
-Sus responsabilidades principales son:
+Their main responsibilities are:
 
-- Renderizar información.
-- Capturar las acciones del usuario.
-- Manejar estado local de presentación.
-- Utilizar datos reactivos.
-- Llamar métodos de los Services.
-- Utilizar componentes reutilizables.
+- Rendering information.
+- Handling user interactions.
+- Managing local presentation state.
+- Using reactive data.
+- Calling Service methods.
+- Using reusable components.
 
 ---
 
 ### Shared Components
 
-Los componentes reutilizables se encuentran en:
+Reusable components are located under:
 
 ```text
 src/components/shared/
 ```
 
-Entre ellos:
+Current reusable components include:
 
 ```text
 GenericTable.vue
@@ -585,44 +609,43 @@ StatCard.vue
 ChartGraphic.vue
 ```
 
-Los componentes reciben datos desde las Views y se encargan exclusivamente de representar la
-interfaz.
+Shared components receive data from Views and are responsible only for presentation.
 
-Por ejemplo:
+For example:
 
 ```text
 GenericTable
       ↓
-Renderiza tablas reutilizables
+Renders reusable tables
 
 SelectorFilter
       ↓
-Renderiza controles de filtrado
+Renders reusable filter controls
 
 StatCard
       ↓
-Representa indicadores
+Displays metrics
 
 ChartGraphic
       ↓
-Renderiza gráficos
+Renders charts
 ```
 
-Los componentes compartidos no contienen lógica específica del dominio.
+Shared components must not contain domain-specific business logic.
 
 ---
 
 ### Interfaces
 
-Las interfaces se encuentran en:
+Interfaces are located under:
 
 ```text
 src/interfaces/
 ```
 
-Definen los contratos principales de las entidades del dominio.
+They define the main domain contracts.
 
-Ejemplos:
+Examples:
 
 ```text
 UserInterface.ts
@@ -635,15 +658,15 @@ TransactionInterface.ts
 
 ### DTOs
 
-Los DTOs se encuentran en:
+DTOs are located under:
 
 ```text
 src/dtos/
 ```
 
-Permiten definir los datos necesarios para operaciones de creación y actualización.
+They define the data required for create and update operations.
 
-Ejemplos:
+Examples:
 
 ```text
 CreateAccountDTO.ts
@@ -657,9 +680,9 @@ UpdateTransactionDTO.ts
 
 ### Service Layer
 
-Los Services contienen la lógica de negocio.
+Services contain the application's business logic.
 
-Actualmente FinZen utiliza:
+FinZen currently uses:
 
 ```text
 UserService.ts
@@ -669,17 +692,17 @@ ActivityService.ts
 ReportService.ts
 ```
 
-Sus responsabilidades incluyen:
+Their responsibilities include:
 
-- Consultar información.
-- Validar datos.
-- Crear entidades.
-- Modificar entidades.
-- Eliminar entidades.
-- Realizar cálculos.
-- Coordinar diferentes Stores.
+- Querying data.
+- Validating information.
+- Creating entities.
+- Updating entities.
+- Deleting entities.
+- Performing calculations.
+- Coordinating multiple Stores.
 
-La relación principal es:
+The main dependency rule is:
 
 ```text
 View
@@ -687,15 +710,15 @@ View
 Service
 ```
 
-Las Views no acceden directamente a los Stores.
+Views do not directly access Stores.
 
 ---
 
 ### Store Layer
 
-El estado global y reactivo es administrado mediante **Pinia**.
+Global reactive state is managed using **Pinia**.
 
-Los principales Stores son:
+The main Stores are:
 
 ```text
 userstore.ts
@@ -704,7 +727,7 @@ activitystore.ts
 transactionstore.ts
 ```
 
-Conceptualmente:
+Conceptually:
 
 ```text
 UserStore
@@ -721,21 +744,21 @@ TransactionStore
 └── transactions[]
 ```
 
-Los Services consultan o modifican estos Stores dependiendo de la operación requerida.
+Services query or modify these Stores depending on the required operation.
 
 ---
 
-### Persistencia con localStorage
+### localStorage Persistence
 
-El estado de Pinia se sincroniza con:
+Pinia state is synchronized with:
 
 ```text
 localStorage
 ```
 
-Esto permite que la información permanezca después de recargar el navegador.
+This allows data to remain available after a browser reload.
 
-El flujo puede representarse como:
+The general flow is:
 
 ```text
 Stores
@@ -743,14 +766,14 @@ Stores
 localStorage
 ```
 
-Al iniciar la aplicación:
+When the application starts:
 
 ```text
-¿Existe información persistida?
+Does persisted state exist?
         |
     +---+---+
     |       |
-   NO      SÍ
+   NO      YES
     |       |
     v       v
 Seeders   localStorage
@@ -762,9 +785,9 @@ Seeders   localStorage
 
 ---
 
-### Arquitectura por capas
+### Layered Architecture
 
-La regla principal utilizada por FinZen es:
+The main FinZen architecture rule is:
 
 ```text
 View
@@ -776,23 +799,23 @@ Store
 localStorage
 ```
 
-Las responsabilidades se separan de la siguiente manera:
+Responsibilities are separated as follows:
 
-| Capa | Responsabilidad |
+| Layer | Responsibility |
 |---|---|
-| View | Interfaz, interacción del usuario y estado de presentación |
-| Components | Elementos visuales reutilizables |
-| Interfaces / DTOs | Contratos de datos |
-| Service | Lógica de negocio y operaciones |
-| Store | Estado reactivo compartido |
-| localStorage | Persistencia local |
+| View | UI, user interaction, and presentation state |
+| Components | Reusable visual elements |
+| Interfaces / DTOs | Data contracts |
+| Service | Business logic and operations |
+| Store | Shared reactive state |
+| localStorage | Local persistence |
 
 ---
 
-### Ejemplo: consultar cuentas
+### Example: Get Accounts
 
 ```text
-Usuario
+User
    ↓
 AccountsIndexView
    ↓
@@ -804,12 +827,12 @@ AccountService
    ↓
 AccountsIndexView
    ↓
-Interfaz
+UI
 ```
 
 ---
 
-### Ejemplo: calcular el saldo de una cuenta
+### Example: Calculate Account Balance
 
 ```text
 AccountsIndexView
@@ -820,17 +843,17 @@ AccountStore
        +
 TransactionStore
        ↓
-Balance calculado
+Calculated balance
        ↓
 AccountsIndexView
 ```
 
 ---
 
-### Ejemplo: crear una cuenta
+### Example: Create Account
 
 ```text
-Usuario
+User
    ↓
 AccountFormView
    ↓
@@ -845,10 +868,10 @@ localStorage
 
 ---
 
-### Ejemplo: autenticación
+### Example: Authentication
 
 ```text
-Usuario
+User
    ↓
 LoginView
    ↓
@@ -865,15 +888,13 @@ Dashboard
 
 ---
 
-## Resumen del entregable
+## Deliverable Summary
 
-| Elemento | Resultado |
+| Element | Result |
 |---|---|
-| **Logo del equipo** | Identidad visual de FinZen Team |
-| **Modelo verbal definitivo** | Definición del proyecto, problema, alcance, actores y beneficios |
-| **Diagrama de clases** | Modelo de dominio con `User`, `Account`, `Activity` y `Transaction` |
-| **Diagrama de arquitectura** | Arquitectura SPA organizada mediante Vue Router, Views, Components, Services, Stores y persistencia local |
+| **Team Logo** | FinZen Team visual identity |
+| **Final Verbal Model** | Project definition, problem, scope, actors, and benefits |
+| **Class Diagram** | Domain model containing `User`, `Account`, `Activity`, and `Transaction` |
+| **Architecture Diagram** | SPA architecture based on Vue Router, Views, Components, Services, Stores, and local persistence |
 
-FinZen se plantea como una solución para centralizar y facilitar la gestión de finanzas personales
-mediante una SPA modular, reactiva y organizada, manteniendo una separación clara entre
-presentación, lógica de negocio y estado compartido.
+FinZen is proposed as a solution for centralizing and simplifying personal finance management through a modular and reactive SPA while maintaining a clear separation between presentation, business logic, and shared application state.
