@@ -57,20 +57,33 @@ This document establishes the mandatory programming rules for developing in the 
 
 ## 4. Rules for Components (`src/components/`)
 
-1. **Components must be reusable and have a single clear presentation responsibility.**
-2. **Props must use TypeScript generic definitions:**
-   ```typescript
-   // ✅ Correct
-   const props = defineProps<{
-     columns: ColumnDefinition[];
-     rows: Record<string, unknown>[];
-   }>();
+1. Components must have a single presentation responsibility.
+2. Reusable components belong under `src/components/shared/`.
+3. Props must use TypeScript contracts.
+4. Reusable components must not access Services or Stores.
+5. Domain-specific calculations must remain in Views or Services.
+6. Components communicate with their parents using `props`, `emit`, and slots.
+7. Source-code component names must be written in English.
 
-   // ❌ Incorrect
-   const props = defineProps({ columns: Array });
-   ```
-3. **Generic components (`TablaGenerica`, `SelectorFiltro`, `GraficoChart`) must not know domain entity specifics.**
-4. **Components communicate with parents strictly via `props` and `emit`.**
+### Examples
+
+```text
+GenericTable
+  receives columns + rows
+  does not know what a User or Transaction is.
+
+SelectorFilter
+  receives options + modelValue
+  emits update:modelValue.
+
+StatCard
+  receives a prepared metric value
+  does not calculate financial totals.
+
+ChartGraphic
+  receives labels + datasets
+  does not retrieve transactions.
+```
 
 ---
 
