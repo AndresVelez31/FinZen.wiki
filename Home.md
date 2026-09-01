@@ -20,11 +20,9 @@ Explore the complete FinZen documentation:
 
 1. **Deliverable 1 — Base Architecture & Scope**  
    Defines the domain model, layered architecture, application routes, persistence strategy,
-   seeders, reusable components, and navigation guards.
-
-2. **Deliverable 2 — Functional Implementation**  
-   Documents the implemented authentication flow, dashboard, account management,
-   administrative user management, reusable shared components, and Service-based data access.
+   seeders, reusable components, and navigation guards, documents the implemented authentication 
+   flow, dashboard, account management,  administrative user management, reusable shared components, 
+   and Service-based data access.
 
 3. **Coding Style Guide**  
    Defines TypeScript, Vue, naming, formatting, import, linting, and clean-code conventions.
