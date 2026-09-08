@@ -7,7 +7,7 @@ This page contains items 1 to 4 of *Entregable 1 Parte 1 — Proyecto Front-end 
 ## 1. Team Logo
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/wiki/AndresVelez31/FinZen/images/Logo%20FinZen.png"/>
+  <img src="https://raw.githubusercontent.com/wiki/AndresVelez31/FinZen/images/Logo%20FinZen.png" width="220"/>
 </p>
 
 <p align="center"><b>FinZen — Personal Finance. A Clearer Tomorrow.</b></p>
