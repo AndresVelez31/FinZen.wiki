@@ -48,61 +48,8 @@ Most people track their finances (if at all) across scattered notes, spreadsheet
 
 The system is modeled around **four domain entities**, matching the interfaces in `src/interfaces/`. Persistence is flat (`localStorage`), so relationships are implemented with foreign keys (`userId`, `accountId`, `activityId`) rather than object references.
 
-```mermaid
-classDiagram
-    class User {
-        -number id
-        -string name
-        -string email
-        -string password
-        -string role
-        -boolean active
-        -string createdAt
-        -string updatedAt
-        +CRUD()
-    }
+<img width="542" height="582" alt="Diagrama de Clases (Desarrollo Web) drawio (1)" src="https://github.com/user-attachments/assets/a1cb7621-cee9-4f48-89cb-1dfa17e1d312" />
 
-    class Account {
-        -number id
-        -number userId
-        -string name
-        -string type
-        -number balance
-        -string createdAt
-        -string updatedAt
-        +CRUD()
-    }
-
-    class Activity {
-        -number id
-        -number userId
-        -string name
-        -string color
-        -string type
-        -number targetAmount
-        -string createdAt
-        -string updatedAt
-        +CRUD()
-    }
-
-    class Transaction {
-        -number id
-        -number accountId
-        -number activityId
-        -string type
-        -number amount
-        -string date
-        -string description
-        -string createdAt
-        -string updatedAt
-        +CRUD()
-    }
-
-    User "1" --> "0..*" Account : userId
-    User "1" --> "0..*" Activity : userId
-    Account "1" --> "0..*" Transaction : accountId
-    Activity "1" --> "0..*" Transaction : activityId
-```
 
 **Notes**
 
