@@ -54,3 +54,4 @@
 - Repository: [github.com/AndresVelez31/FinZen](https://github.com/AndresVelez31/FinZen)
 - Issues and backlog: [GitHub Issues](https://github.com/AndresVelez31/FinZen/issues)
 - Contribution workflow: [CONTRIBUTING.md](https://github.com/AndresVelez31/FinZen/blob/main/CONTRIBUTING.md)
+- Screenshots: [https://github.com/AndresVelez31/FinZen/wiki/Screenshots]
