@@ -48,7 +48,7 @@ Most people track their finances (if at all) across scattered notes, spreadsheet
 
 The system is modeled around **four domain entities**, matching the interfaces in `src/interfaces/`. Persistence is flat (`localStorage`), so relationships are implemented with foreign keys (`userId`, `accountId`, `activityId`) rather than object references.
 
-<img width="542" height="582" alt="Diagrama de Clases (Desarrollo Web)" src="https://github.com/user-attachments/assets/0931c15d-c288-4d97-99ee-1ddfe1138010" />
+<img alt="Diagrama de Clases (Desarrollo Web)" src="https://github.com/user-attachments/assets/0931c15d-c288-4d97-99ee-1ddfe1138010" />
 
 
 **Notes**
@@ -64,13 +64,8 @@ The system is modeled around **four domain entities**, matching the interfaces i
 
 FinZen is deployed as a **static, client-only SPA**: the Vue build output is served by nginx inside a Docker container on a single GCP Compute Engine VM. There is no remote API — after the initial page load, all business logic runs in the browser, and the only persistence is `localStorage`, synchronized through Pinia.
 
-<p align="center">
-  <img
-    src="https://github.com/user-attachments/assets/fc4bfe3d-f9d9-4db1-b6ed-8aa03a09d71c"
-    alt="FinZen Architecture Diagram"
-    width="900"
-  />
-</p>
+<img alt="finzen-architecture" src="https://github.com/user-attachments/assets/a10328d3-396b-40d9-b91f-294ce8be5cf6" />
+
 
 ### Reading the diagram
 
