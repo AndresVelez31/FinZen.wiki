@@ -1,3 +1,9 @@
+# Entregable 1 / Deliverable 1 — Arquitectura y alcance actuales
+
+Este documento describe el estado implementado actualmente en el repositorio FinZen.
+
+## 1. Logo del equipo / Team Logo
+
 <p align="center">
   <img
     src="https://raw.githubusercontent.com/wiki/AndresVelez31/FinZen/images/Logo%20FinZen.png"
@@ -6,14 +12,200 @@
   />
 </p>
 
-# Deliverable 1 — Current Architecture and Scope
+El equipo adopta la identidad **FinZen Team** para presentarse con una sola voz en reuniones,
+documentación y entregas. El símbolo combina la inicial de FinZen con una línea ascendente, formas
+orgánicas y los colores azul y verde: comunica tecnología, crecimiento financiero y bienestar. La
+marca permite reconocer de manera consistente tanto al equipo como al proyecto y refuerza una
+presencia conjunta, preparada y memorable.
 
-This document describes the application that currently exists in the repository. FinZen is a
-client-side personal-finance SPA. Deliverable 1 does not include a backend, an external API, or a
-database: authentication, domain data, and the active session are demonstrated locally in the
-browser.
+## 2. Modelo verbal definitivo / Final Verbal Model
 
-## 1. Technology Stack
+### Qué es FinZen
+
+FinZen es una aplicación web de finanzas personales construida como una Single Page Application
+(SPA). Centraliza cuentas, ingresos, gastos, presupuestos por actividad y metas de ahorro. Toda la
+lógica de este entregable se ejecuta en el navegador y los datos se conservan en `localStorage`.
+
+### Problema y objetivo
+
+El proyecto atiende la dificultad de consultar, en un solo lugar, cuánto dinero tiene una persona,
+en qué lo gasta y cómo avanza frente a sus presupuestos o metas. Su objetivo es ofrecer una vista
+clara y reactiva del estado financiero personal, permitiendo registrar movimientos, organizarlos por
+cuenta y actividad, y convertirlos en indicadores y reportes comprensibles.
+
+### Alcance incluido
+
+- Autenticación demostrativa por correo y contraseña, con sesión local y roles `user` y `admin`.
+- Separación de la información financiera por usuario autenticado.
+- Creación, consulta, edición y eliminación de cuentas y transacciones propias.
+- Registro de transacciones de tipo ingreso (`income`) y gasto (`expense`).
+- Actividades de gasto con presupuesto mensual y actividades de ahorro con meta acumulada.
+- Dashboard con balance, indicadores del mes, gastos agrupados y movimientos recientes.
+- Filtros combinables y resúmenes sobre las transacciones.
+- Reportes por mes/año, balance acumulado, presupuesto contra gasto real y avance de metas.
+- Administración de actividades y usuarios desde rutas exclusivas para administradores.
+- Persistencia local de los stores, datos demostrativos iniciales, diseño responsive y tema claro u
+  oscuro.
+
+### Alcance excluido
+
+- Backend, API de aplicación, base de datos y procesamiento de negocio en un servidor.
+- Registro público, recuperación de contraseña y gestión completa del perfil.
+- Autenticación productiva, cifrado o hash de contraseñas y autorización validada por un servidor.
+- Sincronización entre dispositivos, respaldo remoto, integraciones bancarias y despliegue de una
+  infraestructura dinámica.
+
+Las comprobaciones de propiedad y rol actuales son adecuadas para una demostración frontend, pero
+no sustituyen controles de autorización en servidor para un entorno productivo. De igual manera,
+los identificadores creados con `Date.now()` son una solución local del alcance actual.
+
+### Actores
+
+| Actor | Interacción disponible |
+|---|---|
+| Visitante no autenticado | Puede abrir `/login` e iniciar sesión con una cuenta demostrativa; cualquier ruta privada lo redirige al login |
+| Usuario autenticado (`user`) | Consulta Dashboard, Cuentas, Transacciones y Reportes; opera únicamente sobre información asociada a sus cuentas |
+| Administrador autenticado (`admin`) | Dispone del alcance del usuario y, además, administra actividades y el rol/estado de los usuarios |
+
+### Beneficios esperados
+
+- Reunir el seguimiento financiero personal en una interfaz única y consistente.
+- Mostrar el efecto de ingresos y gastos sobre cada cuenta y sobre el balance total.
+- Facilitar la detección de concentración de gastos y desviaciones de presupuesto.
+- Hacer visible el avance de metas de ahorro con indicadores y gráficos.
+- Demostrar una arquitectura frontend tipada, modular y verificable sin depender de infraestructura
+  backend para este entregable.
+
+## 3. Diagrama de clases del dominio / Domain Class Diagram
+
+El dominio implementado contiene cuatro interfaces. `TransactionInterface` no posee `userId`: la
+propiedad de una transacción se determina a través de la cuenta referenciada por `accountId`.
+
+```mermaid
+classDiagram
+    class UserInterface {
+        <<interface>>
+        +number id
+        +string name
+        +string email
+        +string password
+        +string role
+        +boolean active
+        +string createdAt
+        +string updatedAt
+    }
+
+    class AccountInterface {
+        <<interface>>
+        +number id
+        +number userId
+        +string name
+        +string type
+        +number balance
+        +string createdAt
+        +string updatedAt
+    }
+
+    class ActivityInterface {
+        <<interface>>
+        +number id
+        +number userId
+        +string name
+        +string color
+        +string type
+        +number targetAmount
+        +string createdAt
+        +string updatedAt
+    }
+
+    class TransactionInterface {
+        <<interface>>
+        +number id
+        +number accountId
+        +number activityId
+        +string type
+        +number amount
+        +string date
+        +string description
+        +string createdAt
+        +string updatedAt
+    }
+
+    UserInterface "1" --> "0..*" AccountInterface : owns via userId
+    UserInterface "1" --> "0..*" ActivityInterface : defines via userId
+    AccountInterface "1" --> "0..*" TransactionInterface : contains via accountId
+    ActivityInterface "1" --> "0..*" TransactionInterface : classifies via activityId
+```
+
+`UserInterface.password` es opcional en TypeScript. Los valores que las pantallas permiten
+actualmente son `admin | user` para el rol, `expense | savings` para el tipo de actividad e
+`income | expense` para el tipo de transacción. Las fechas de auditoría son cadenas ISO y
+`TransactionInterface.date` usa el formato `YYYY-MM-DD`.
+
+## 4. Diagrama de arquitectura Front-end SPA / Front-end SPA Architecture
+
+```mermaid
+flowchart LR
+    subgraph StaticServer[Servidor / hosting estático]
+        StaticFiles[HTML, CSS, JavaScript y assets compilados]
+    end
+
+    subgraph Client[Cliente / navegador]
+        Runtime[Vue SPA runtime]
+        App[App.vue y AppLayout]
+        Router[Vue Router]
+        Guards[authGuard y adminGuard]
+        Views[Views]
+        Shared[Componentes shared]
+        Feature[Componentes por feature]
+        Auth[AuthService]
+        Services[Domain Services]
+        Analytics[ReportAnalytics facade]
+        AuthStore[auth store]
+        UserStore[user store]
+        DomainStores[account, activity y transaction stores]
+        ThemeStore[theme store]
+        PiniaConfig[PiniaConfig]
+        LocalStorage[(localStorage)]
+
+        Runtime --> App
+        App --> Router
+        Router --> Guards
+        Router --> Views
+        Guards --> Auth
+        Views --> Shared
+        Views --> Feature
+        Views --> Auth
+        Views --> Services
+        Views --> Analytics
+        Feature -. display lookups .-> Services
+        Analytics --> Services
+        Auth --> AuthStore
+        Auth --> UserStore
+        Services --> UserStore
+        Services --> DomainStores
+        App --> ThemeStore
+        AuthStore --> PiniaConfig
+        UserStore --> PiniaConfig
+        DomainStores --> PiniaConfig
+        ThemeStore --> PiniaConfig
+        PiniaConfig <--> LocalStorage
+    end
+
+    Runtime <-->|HTTPS: solicitud y descarga de archivos estáticos| StaticFiles
+```
+
+El servidor o proveedor de hosting únicamente entrega por HTTPS los archivos estáticos construidos
+por Vite. Después de la descarga, la SPA se ejecuta en el cliente. En este entregable **no existe un
+backend, una API de dominio ni una base de datos remota**, por lo que `localStorage` es el límite de
+persistencia de la aplicación.
+
+El flujo principal de dominio es `View → Service → Store → localStorage`. La autenticación está
+aislada en `src/auth`, mientras que `ReportAnalytics` funciona como una fachada analítica documentada
+sobre los Services. Los componentes `shared` son independientes del dominio; dos tablas específicas
+de transacciones realizan consultas de presentación a Services, tal como se detalla más adelante.
+
+## 5. Stack tecnológico / Technology Stack
 
 | Area | Current implementation |
 |---|---|
@@ -31,62 +223,7 @@ browser.
 The Tailwind CSS Vite plugin is configured in `vite.config.ts`, but the current screens are styled
 primarily with the project's custom CSS system.
 
-## 2. Domain Model
-
-The application has four domain entities. A transaction deliberately has no `userId`; its owner is
-resolved through the account to which it belongs.
-
-```mermaid
-erDiagram
-    USER ||--o{ ACCOUNT : owns
-    USER ||--o{ ACTIVITY : defines
-    ACCOUNT ||--o{ TRANSACTION : contains
-    ACTIVITY ||--o{ TRANSACTION : classifies
-
-    USER {
-        int id PK
-        string name
-        string email
-        string password "optional in interface"
-        string role "admin | user"
-        boolean active
-        string createdAt "ISO timestamp"
-        string updatedAt "ISO timestamp"
-    }
-
-    ACCOUNT {
-        int id PK
-        int userId FK
-        string name
-        string type
-        number balance "stored base balance"
-        string createdAt "ISO timestamp"
-        string updatedAt "ISO timestamp"
-    }
-
-    ACTIVITY {
-        int id PK
-        int userId FK
-        string name
-        string color
-        string type "expense | savings in the UI"
-        number targetAmount
-        string createdAt "ISO timestamp"
-        string updatedAt "ISO timestamp"
-    }
-
-    TRANSACTION {
-        int id PK
-        int accountId FK
-        int activityId FK
-        string type "income | expense in the UI"
-        number amount
-        string date "YYYY-MM-DD"
-        string description
-        string createdAt "ISO timestamp"
-        string updatedAt "ISO timestamp"
-    }
-```
+## 6. Contratos y semántica del dominio / Domain Contracts
 
 ### Entity semantics
 
@@ -119,37 +256,7 @@ The account and activity Update DTOs also exclude `userId`. Although User DTO co
 the current administration UI does not create or generically edit users; it only changes role and
 active status through dedicated Service methods.
 
-## 3. Runtime Architecture
-
-The principal domain flow is `View → Service → Store → localStorage`. Authentication is isolated
-in its own module, while report calculations are exposed through a documented analytics facade.
-
-```mermaid
-flowchart TD
-    Browser[Browser] --> App[App.vue and AppLayout]
-    App --> Router[Vue Router]
-    Router --> Guards[authGuard and adminGuard]
-    Guards --> AuthService[AuthService]
-    Router --> Views[Views]
-
-    Views --> Shared[Shared UI components]
-    Views --> FeatureComponents[View-specific components]
-    Views --> AuthService
-    Views --> DomainServices[Domain Services]
-    Views --> Analytics[ReportAnalytics facade]
-
-    FeatureComponents -. display lookups .-> DomainServices
-    Analytics --> DomainServices
-    AuthService --> AuthStore[auth store]
-    AuthService --> UserStore[user store]
-    DomainServices --> DomainStores[account, activity, transaction and user stores]
-
-    App --> ThemeStore[theme store]
-    AuthStore --> Persistence[PiniaConfig / localStorage]
-    UserStore --> Persistence
-    DomainStores --> Persistence
-    ThemeStore --> Persistence
-```
+## 7. Responsabilidades en tiempo de ejecución / Runtime Responsibilities
 
 ### Views
 
@@ -243,7 +350,7 @@ The domain stores are intentionally thin reactive containers:
 Stores do not implement domain CRUD, report calculations, or authorization rules. `App.vue` and
 `AppLayout.vue` access the UI-only theme store directly to apply and toggle the visual theme.
 
-## 4. Routing and Access Control
+## 8. Enrutamiento y control de acceso / Routing and Access Control
 
 The router defines exactly **13 routes**. View imports are eager and route names for create/edit
 actions use dot notation.
@@ -273,7 +380,7 @@ The authentication guard redirects unauthenticated visitors to `/login` and auth
 away from `/login` to the Dashboard. The admin guard redirects a non-admin visitor from routes marked
 `meta.admin` to the Dashboard.
 
-## 5. Current Pages and Features
+## 9. Páginas y funcionalidades actuales / Current Pages and Features
 
 ### Login
 
@@ -332,7 +439,7 @@ mobile overlay/menu, and light/dark theme toggle. Activities and Users navigatio
 shown to administrators. Route guards remain the authorization boundary even when navigation links
 are hidden.
 
-## 6. Component Catalogue
+## 10. Catálogo de componentes / Component Catalogue
 
 There is no current `GenericTable.vue`. Concrete, typed table components replaced the former generic
 table abstraction.
@@ -365,7 +472,7 @@ Direct account/activity display lookups in the two transaction table components 
 feature-component trade-off. They live outside `components/shared`; shared components remain
 domain-agnostic.
 
-## 7. Persistence and Demo Data
+## 11. Persistencia y datos de demostración / Persistence and Demo Data
 
 `PiniaConfig.init()` is installed before the router and mounts a deep watcher over the complete Pinia
 state. It uses the key `finzenState.v2`.
@@ -402,7 +509,7 @@ Demo credentials:
 Because state is browser-local, clearing `finzenState.v2` (or all site storage) and reloading restores
 the seeders. There is no cross-device synchronization or server backup in this deliverable.
 
-## 8. Source Structure
+## 12. Estructura del código fuente / Source Structure
 
 ```text
 frontend/src/
@@ -422,12 +529,8 @@ frontend/src/
 └── main.ts        # Application bootstrap
 ```
 
-## 9. Current Scope Boundaries and Known Inconsistency
+## 13. Inconsistencia conocida de la implementación / Known Implementation Inconsistency
 
-- This is a frontend demonstration: it has no backend, secure credential storage, server-side
-  authorization, database, registration flow, password recovery, or remote synchronization.
-- IDs generated with `Date.now()` and client-side ownership checks are appropriate for this demo,
-  not a replacement for server-enforced authorization in production.
 - The implementation in `ActivityService.delete()` cascades deletion to associated transactions.
   `ActivitiesShowView.vue` currently displays confirmation text saying those transactions will not be
   deleted. The Service behavior documented above is the runtime source of truth; the UI message is a
