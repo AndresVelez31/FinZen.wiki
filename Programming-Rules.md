@@ -19,7 +19,7 @@ Shared components -> props / emits only
 2. Page components must end in `View`:
    - `<Entity>ShowView.vue` is the collection screen. FinZen deliberately uses `Show`, not `Index`.
    - `<Entity>FormView.vue` is shared by the create and edit routes.
-   - Purpose-specific pages use names such as `DashboardView.vue`, `LoginView.vue`, or `ReportsView.vue`.
+   - Purpose-specific pages use names such as `OverviewView.vue`, `LoginView.vue`, or `ReportsView.vue`.
 3. Use `createWebHistory(import.meta.env.BASE_URL)`.
 4. Every route must define a typed `meta.title`.
 5. Route names for entity actions use dot notation, such as `accounts.create` and `accounts.edit`; the collection route keeps the entity name, such as `accounts`.
@@ -124,7 +124,7 @@ Components follow different dependency rules according to their role.
 
 ### 5.2 Feature components (`src/components/<feature>/`)
 
-1. Feature components may be strongly typed for their domain, as are the tables under `dashboard/`, `transactions/`, `users/`, and `reports/`.
+1. Feature components may be strongly typed for their domain, as are the tables under `overview/`, `transactions/`, `users/`, and `reports/`.
 2. Actions that require orchestration or mutation should be emitted to the owning View.
 3. A feature component may use a Service for a read-only display lookup when the View would otherwise duplicate that lookup. It must not read a Store directly or move business mutations out of the Service layer.
 4. New joined/read-model data should preferably be prepared by a Service when that avoids repeated per-row lookups. Do not expand the existing table lookup trade-off without evaluating that option.
