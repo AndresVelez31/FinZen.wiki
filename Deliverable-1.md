@@ -1,912 +1,437 @@
-# Deliverable — FinZen
-
-This page presents the four main elements required for the project deliverable:
-
-1. Team logo.
-2. Final verbal model.
-3. Domain class diagram.
-4. Front-end SPA architecture diagram.
-
----
-
-## 1. Team Logo
-
 <p align="center">
   <img
     src="https://raw.githubusercontent.com/wiki/AndresVelez31/FinZen/images/Logo%20FinZen.png"
     alt="FinZen Team Logo"
-    width="650"
+    width="420"
   />
 </p>
 
-### Team Identity
-
-The team adopts the identity **FinZen Team**, maintaining a visual relationship with the project being developed.
-
-The logo combines several concepts:
-
-- **Finance**, represented through the monetary symbol.
-- **Financial growth**, represented through the upward trend line.
-- **Technology**, represented through circuit-inspired elements.
-- **Balance and organization**, represented through the organic shapes surrounding the main symbol.
-
-The identity represents a development team focused on building technological solutions for organizing and analyzing financial information.
-
----
-
-## 2. Final Verbal Model
-
-### What is FinZen?
-
-**FinZen** is a **Single Page Application (SPA)** designed for personal finance management.
-
-Its purpose is to allow users to register, organize, and analyze their financial movements from a single application, making it easier to track income, expenses, savings, and available balances.
-
-The system allows users to represent different sources of money through accounts, classify financial movements through activities, and register transactions associated with those accounts and activities.
-
-Based on this information, FinZen generates indicators and visualizations that help users better understand their financial situation.
-
----
-
-### Problem to Solve
-
-Personal finances are often managed across multiple tools, such as:
-
-- Banking applications.
-- Spreadsheets.
-- Personal notes.
-- Digital wallet applications.
-- Manual records.
-
-This fragmentation makes it difficult to answer questions such as:
-
-- How much money do I actually have available?
-- How much have I spent this month?
-- How much income have I received?
-- Which activities generate most of my expenses?
-- How have my expenses changed over the last few months?
-- What is the current balance of each account?
-
-FinZen aims to centralize this information in a single application.
-
----
-
-### General Objective
-
-Develop a SPA that allows users to manage personal financial information through accounts, activities, and transactions, providing tools for consultation, organization, and analysis of financial movements.
-
----
-
-### Project Scope
-
-The current FinZen scope includes the following functionality.
-
-#### Authentication
-
-The system allows users to log in using:
-
-- Email.
-- Password.
-
-The application distinguishes between two roles:
-
-```text
-user
-admin
-```
-
-Inactive users are not allowed to authenticate.
-
----
-
-#### Account Management
-
-Each user can manage different financial accounts.
-
-Supported account types include:
-
-```text
-Checking account
-Savings account
-Cash
-Digital wallet
-Investment
-```
-
-Accounts store a base balance, while FinZen dynamically calculates the current balance based on associated transactions.
-
----
-
-#### Activity Management
-
-Activities represent categories used to classify financial movements.
-
-Examples include:
-
-```text
-Food
-Transportation
-Entertainment
-Utilities
-Health
-Savings
-```
-
-Each activity can contain information such as:
-
-- Name.
-- Type.
-- Color.
-- Target amount.
-
----
-
-#### Transaction Management
-
-A transaction represents a financial movement.
-
-Each transaction is associated with:
-
-```text
-one account
-+
-one activity
-```
-
-and contains information such as:
-
-- Type.
-- Amount.
-- Date.
-- Description.
-
-The transaction types used by the system are:
-
-```text
-income
-expense
-savings
-```
-
----
-
-#### Financial Dashboard
-
-The Dashboard provides a summary of the user's financial situation.
-
-It includes:
-
-- Total balance.
-- Current-month income.
-- Current-month expenses.
-- Current-month transaction count.
-- Expense trend for the last six months.
-- Five most recent transactions.
-
----
-
-#### Reports
-
-FinZen provides financial analysis through indicators and charts related to:
-
-- Income.
-- Expenses.
-- Net balance.
-- Expenses by activity.
-- Financial trends.
-- Selected periods.
-
----
-
-#### User Administration
-
-Users with the:
-
-```text
-admin
-```
-
-role can manage registered users.
-
-Administrative functionality includes:
-
-- Viewing users.
-- Viewing email addresses.
-- Viewing roles.
-- Viewing active status.
-- Changing roles.
-- Activating users.
-- Deactivating users.
-
----
-
-### Actors
-
-The system mainly defines two actors.
-
-#### User
-
-The User uses FinZen to manage personal financial information.
-
-A User can:
-
-- Log in.
-- View the Dashboard.
-- Manage accounts.
-- Register transactions.
-- View financial movements.
-- View reports.
-- Analyze financial information.
-
----
-
-#### Administrator
-
-The Administrator has access to the regular system functionality and additional administrative features.
-
-An Administrator can:
-
-- Manage users.
-- Change roles.
-- Activate or deactivate users.
-- Manage activities.
-- Access administrative routes.
-
----
-
-### Benefits of the Proposal
-
-FinZen aims to provide a centralized view of personal finances.
-
-The information is related as follows:
-
-```text
-Accounts
-   +
-Transactions
-   +
-Activities
-   ↓
-Organized financial information
-   ↓
-Indicators and reports
-```
-
-The main benefits are:
-
-- Better financial organization.
-- Income and expense tracking.
-- Current account balance visualization.
-- Financial movement classification.
-- Historical analysis through charts.
-- Financial information centralization.
-- Easier identification of spending patterns.
-
----
-
-### Technical Scope
-
-FinZen is developed as:
-
-```text
-SPA
-+
-Vue 3
-+
-TypeScript
-+
-Vue Router
-+
-Pinia
-```
-
-The current project scope does not include a remote Backend/API.
-
-The application stores its information through:
-
-```text
-Pinia
-+
-localStorage
-```
-
-Therefore, persistence currently takes place inside the user's browser.
-
-The following features are outside the current scope:
-
-- Remote Backend.
-- Server-side database.
-- Cross-device synchronization.
-- Automatic banking integration.
-- Real banking transfers.
-- Payment processing.
-- External authentication providers.
-
----
-
-## 3. Class Diagram
-
-The FinZen domain model is composed of four main entities:
-
-```text
-User
-Account
-Activity
-Transaction
-```
-
-### Class Diagram
+# Deliverable 1 — Current Architecture and Scope
+
+This document describes the application that currently exists in the repository. FinZen is a
+client-side personal-finance SPA. Deliverable 1 does not include a backend, an external API, or a
+database: authentication, domain data, and the active session are demonstrated locally in the
+browser.
+
+## 1. Technology Stack
+
+| Area | Current implementation |
+|---|---|
+| UI framework | Vue `3.5` with Composition API and `<script setup lang="ts">` |
+| Language | TypeScript `6`, with strict DOM configuration, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, `verbatimModuleSyntax`, and `isolatedModules` |
+| Build tooling | Vite `8.1` and `@vitejs/plugin-vue` |
+| Routing | Vue Router `5.2`, using HTML5 history mode and eager View imports |
+| State | Pinia `4`, using setup stores |
+| Persistence | Browser `localStorage`, coordinated by `PiniaConfig.ts` |
+| Charts | Chart.js `4.4` and ApexCharts through `vue3-apexcharts` |
+| UI feedback | SweetAlert2, loaded dynamically by action handlers |
+| Icons | Lucide Vue Next |
+| Styling | Global design tokens and custom CSS, plus scoped styles in Vue components; light and dark themes are supported |
+
+The Tailwind CSS Vite plugin is configured in `vite.config.ts`, but the current screens are styled
+primarily with the project's custom CSS system.
+
+## 2. Domain Model
+
+The application has four domain entities. A transaction deliberately has no `userId`; its owner is
+resolved through the account to which it belongs.
 
 ```mermaid
-classDiagram
+erDiagram
+    USER ||--o{ ACCOUNT : owns
+    USER ||--o{ ACTIVITY : defines
+    ACCOUNT ||--o{ TRANSACTION : contains
+    ACTIVITY ||--o{ TRANSACTION : classifies
 
-    class User {
-        +number id
-        +string name
-        +string email
-        +string password
-        +string role
-        +boolean active
-        +string createdAt
-        +string updatedAt
+    USER {
+        int id PK
+        string name
+        string email
+        string password "optional in interface"
+        string role "admin | user"
+        boolean active
+        string createdAt "ISO timestamp"
+        string updatedAt "ISO timestamp"
     }
 
-    class Account {
-        +number id
-        +number userId
-        +string name
-        +string type
-        +number balance
-        +string createdAt
-        +string updatedAt
+    ACCOUNT {
+        int id PK
+        int userId FK
+        string name
+        string type
+        number balance "stored base balance"
+        string createdAt "ISO timestamp"
+        string updatedAt "ISO timestamp"
     }
 
-    class Activity {
-        +number id
-        +number userId
-        +string name
-        +string color
-        +string type
-        +number targetAmount
-        +string createdAt
-        +string updatedAt
+    ACTIVITY {
+        int id PK
+        int userId FK
+        string name
+        string color
+        string type "expense | savings in the UI"
+        number targetAmount
+        string createdAt "ISO timestamp"
+        string updatedAt "ISO timestamp"
     }
 
-    class Transaction {
-        +number id
-        +number accountId
-        +number activityId
-        +string type
-        +number amount
-        +string date
-        +string description
-        +string createdAt
-        +string updatedAt
+    TRANSACTION {
+        int id PK
+        int accountId FK
+        int activityId FK
+        string type "income | expense in the UI"
+        number amount
+        string date "YYYY-MM-DD"
+        string description
+        string createdAt "ISO timestamp"
+        string updatedAt "ISO timestamp"
     }
-
-    User "1" --> "0..*" Account : owns
-    User "1" --> "0..*" Activity : owns
-    Account "1" --> "0..*" Transaction : contains
-    Activity "1" --> "0..*" Transaction : classifies
 ```
 
-### Domain Relationships
-
-#### User — Account
-
-```text
-User 1 ─────── 0..* Account
-```
-
-A User can own multiple Accounts.
-
-Each Account belongs to one User through:
-
-```text
-Account.userId
-```
-
----
-
-#### User — Activity
-
-```text
-User 1 ─────── 0..* Activity
-```
-
-A User can own multiple Activities.
-
-Each Activity belongs to one User through:
-
-```text
-Activity.userId
-```
-
----
-
-#### Account — Transaction
-
-```text
-Account 1 ─────── 0..* Transaction
-```
-
-An Account can contain multiple Transactions.
-
-The relationship is defined through:
-
-```text
-Transaction.accountId
-```
-
----
-
-#### Activity — Transaction
-
-```text
-Activity 1 ─────── 0..* Transaction
-```
-
-An Activity can classify multiple Transactions.
-
-The relationship is defined through:
-
-```text
-Transaction.activityId
-```
-
----
-
-### General Domain Representation
-
-```text
-                 USER
-                /    \
-               /      \
-              v        v
-         ACCOUNT     ACTIVITY
-              \        /
-               \      /
-                v    v
-              TRANSACTION
-```
-
-`Transaction` is the main financial movement entity and connects an Account with an Activity.
-
----
-
-## 4. Architecture Diagram
-
-FinZen is developed as a **Single Page Application (SPA)** using Vue 3 and TypeScript.
-
-The Front-end architecture separates the different responsibilities of the application.
-
-<p align="center">
-  <img
-    src="URL_FINZEN_ARCHITECTURE_DIAGRAM"
-    alt="FinZen Front-end Architecture Diagram"
-    width="1100"
-  />
-</p>
-
----
-
-### Client — Server Relationship
-
-The client can access FinZen from different devices:
-
-```text
-Desktop computer
-Mobile phone
-Tablet
-```
-
-through a web browser.
-
-The initial communication follows:
-
-```text
-HTTPS Request
-      ↓
-Server
-      ↓
-HTTPS Response
-```
-
-The server delivers the files required to run the SPA:
-
-```text
-HTML
-CSS
-JavaScript
-Assets
-```
-
-Once the application is loaded, most of the execution takes place inside the browser.
-
-The current project scope does not include a Backend/API responsible for processing financial data.
-
----
-
-### Router
-
-SPA navigation is managed by:
-
-```text
-src/router/index.ts
-```
-
-Vue Router determines which View must be rendered according to the requested URL.
-
-Examples:
-
-```text
-/
-        → DashboardView.vue
-
-/accounts
-        → AccountsIndexView.vue
-
-/transactions
-        → TransactionsView.vue
-
-/reports
-        → ReportsView.vue
-
-/users
-        → UsersIndexView.vue
-```
-
-The Router also applies:
-
-```text
-Authentication
-Role-based authorization
-```
-
----
-
-### View Layer
-
-Views represent the different application pages.
-
-Examples:
-
-```text
-LoginView.vue
-DashboardView.vue
-TransactionsView.vue
-AccountsIndexView.vue
-ReportsView.vue
-ActivitiesIndexView.vue
-UsersIndexView.vue
-```
-
-Their main responsibilities are:
-
-- Rendering information.
-- Handling user interactions.
-- Managing local presentation state.
-- Using reactive data.
-- Calling Service methods.
-- Using reusable components.
-
----
-
-### Shared Components
-
-Reusable components are located under:
-
-```text
-src/components/shared/
-```
-
-Current reusable components include:
-
-```text
-GenericTable.vue
-SelectorFilter.vue
-StatCard.vue
-ChartGraphic.vue
-RadialProgress.vue
-```
-
-Shared components receive data from Views and are responsible only for presentation.
-
-For example:
-
-```text
-GenericTable
-      ↓
-Renders reusable tables
-
-SelectorFilter
-      ↓
-Renders reusable filter controls
-
-StatCard
-      ↓
-Displays metrics
-
-ChartGraphic
-      ↓
-Renders charts
-
-RadialProgress
-      ↓
-Renders a gauge-style radial progress chart
-```
-
-`RadialProgress.vue` wraps **ApexCharts** (via `vue3-apexcharts`) instead of Chart.js, since it
-offers a native radial-bar/gauge chart type that Chart.js does not. It is used for savings-goal
-completion in `ReportsView.vue` and takes a `value` (0-100), `label`, `color`, and `height` — it
-has no knowledge of Activities or savings targets, the parent View computes the percentage.
-This makes ApexCharts the project's second JavaScript visual library, alongside the mandatory
-Chart.js.
-
-Shared components must not contain domain-specific business logic.
-
----
-
-### Interfaces
-
-Interfaces are located under:
-
-```text
-src/interfaces/
-```
-
-They define the main domain contracts.
-
-Examples:
-
-```text
-UserInterface.ts
-AccountInterface.ts
-ActivityInterface.ts
-TransactionInterface.ts
-```
-
----
-
-### DTOs
-
-DTOs are located under:
-
-```text
-src/dtos/
-```
-
-They define the data required for create and update operations.
-
-Examples:
-
-```text
-CreateAccountDTO.ts
-UpdateAccountDTO.ts
-
-CreateTransactionDTO.ts
-UpdateTransactionDTO.ts
-```
-
----
-
-### Service Layer
-
-Services contain the application's business logic.
-
-FinZen currently uses:
-
-```text
-UserService.ts
-AccountService.ts
-TransactionService.ts
-ActivityService.ts
-ReportService.ts
-```
-
-Their responsibilities include:
-
-- Querying data.
-- Validating information.
-- Creating entities.
-- Updating entities.
-- Deleting entities.
-- Performing calculations.
-- Coordinating multiple Stores.
-
-The main dependency rule is:
-
-```text
-View
- ↓
-Service
-```
-
-Views do not directly access Stores.
-
----
-
-### Store Layer
-
-Global reactive state is managed using **Pinia**.
-
-The main Stores are:
-
-```text
-userstore.ts
-accountstore.ts
-activitystore.ts
-transactionstore.ts
-```
-
-Conceptually:
-
-```text
-UserStore
-├── users[]
-└── currentUserId
-
-AccountStore
-└── accounts[]
-
-ActivityStore
-└── activities[]
-
-TransactionStore
-└── transactions[]
-```
-
-Services query or modify these Stores depending on the required operation.
-
----
-
-### localStorage Persistence
-
-Pinia state is synchronized with:
-
-```text
-localStorage
-```
-
-This allows data to remain available after a browser reload.
-
-The general flow is:
-
-```text
-Stores
-  ↕
-localStorage
-```
-
-When the application starts:
-
-```text
-Does persisted state exist?
-        |
-    +---+---+
-    |       |
-   NO      YES
-    |       |
-    v       v
-Seeders   localStorage
-    \       /
-     \     /
-      v   v
-      Stores
-```
-
----
-
-### Layered Architecture
-
-The main FinZen architecture rule is:
-
-```text
-View
- ↓
-Service
- ↓
-Store
- ↓
-localStorage
-```
-
-Responsibilities are separated as follows:
-
-| Layer | Responsibility |
+### Entity semantics
+
+- `UserInterface` represents identity, the `admin`/`user` role, active status, and demo login
+  credentials.
+- `AccountInterface.balance` is the stored starting/base balance. The displayed current balance is
+  calculated by `AccountService.getBalance()` as that value plus incomes and minus non-income
+  transactions.
+- The account form currently offers `Corriente`, `Ahorros`, `Efectivo`, `Digital`, and `Inversión`.
+  The TypeScript interface intentionally keeps `type` as `string`.
+- An `expense` activity represents a monthly budget; a `savings` activity represents an all-time
+  savings goal. Both use `targetAmount`.
+- The transaction form currently accepts `income` and `expense`. Every transaction must reference
+  an account and an activity available to the active user.
+
+### DTO contracts
+
+Create DTOs are derived from their entity interfaces with `Omit`; generated and ownership fields
+are excluded where appropriate:
+
+| DTO | Fields excluded from its entity |
 |---|---|
-| View | UI, user interaction, and presentation state |
-| Components | Reusable visual elements |
-| Interfaces / DTOs | Data contracts |
-| Service | Business logic and operations |
-| Store | Shared reactive state |
-| localStorage | Local persistence |
+| `CreateAccountDTO` | `id`, `userId`, `createdAt`, `updatedAt` |
+| `CreateActivityDTO` | `id`, `userId`, `createdAt`, `updatedAt` |
+| `CreateTransactionDTO` | `id`, `createdAt`, `updatedAt` |
+| `CreateUserDTO` | `id`, `createdAt`, `updatedAt` |
 
----
+Each `Update*DTO` is a partial version of its editable entity fields and requires a numeric `id`.
+The account and activity Update DTOs also exclude `userId`. Although User DTO contracts exist,
+the current administration UI does not create or generically edit users; it only changes role and
+active status through dedicated Service methods.
 
-### Example: Get Accounts
+## 3. Runtime Architecture
 
-```text
-User
-   ↓
-AccountsIndexView
-   ↓
-AccountService.getAccounts()
-   ↓
-AccountStore
-   ↓
-AccountService
-   ↓
-AccountsIndexView
-   ↓
-UI
+The principal domain flow is `View → Service → Store → localStorage`. Authentication is isolated
+in its own module, while report calculations are exposed through a documented analytics facade.
+
+```mermaid
+flowchart TD
+    Browser[Browser] --> App[App.vue and AppLayout]
+    App --> Router[Vue Router]
+    Router --> Guards[authGuard and adminGuard]
+    Guards --> AuthService[AuthService]
+    Router --> Views[Views]
+
+    Views --> Shared[Shared UI components]
+    Views --> FeatureComponents[View-specific components]
+    Views --> AuthService
+    Views --> DomainServices[Domain Services]
+    Views --> Analytics[ReportAnalytics facade]
+
+    FeatureComponents -. display lookups .-> DomainServices
+    Analytics --> DomainServices
+    AuthService --> AuthStore[auth store]
+    AuthService --> UserStore[user store]
+    DomainServices --> DomainStores[account, activity, transaction and user stores]
+
+    App --> ThemeStore[theme store]
+    AuthStore --> Persistence[PiniaConfig / localStorage]
+    UserStore --> Persistence
+    DomainStores --> Persistence
+    ThemeStore --> Persistence
 ```
 
----
+### Views
 
-### Example: Calculate Account Balance
+Views compose pages and own presentation concerns: route navigation, local filter/form state,
+loading indicators, SweetAlert dialogs, Chart.js dataset styling, and immediate validation messages
+for the user. They delegate domain persistence, authorization-aware lookups, integrity checks,
+filtering, balance calculations, and report aggregations.
 
-```text
-AccountsIndexView
-       ↓
-AccountService.getAccountBalance(id)
-       ↓
-AccountStore
-       +
-TransactionStore
-       ↓
-Calculated balance
-       ↓
-AccountsIndexView
-```
+The three form Views (`AccountFormView`, `ActivityFormView`, and `TransactionFormView`) use reactive
+route identifiers (`computed` plus `watch(..., { immediate: true })`). This makes the form reload if
+Vue Router reuses the same component instance for another create/edit URL. A missing or inaccessible
+record redirects back to its corresponding Show View.
 
----
+### Authentication module (`src/auth`)
 
-### Example: Create Account
+- `authstore.ts` contains only `currentUserId: number | null`.
+- `AuthService.ts` owns `login`, `logout`, `getCurrentUser`, `isAuthenticated`, and `isAdmin`.
+- `guards.ts` exports independent `authGuard` and `adminGuard` navigation guards.
 
-```text
-User
-   ↓
-AccountFormView
-   ↓
-AccountService.createAccount()
-   ↓
-AccountStore
-   ↓
-Pinia
-   ↓
-localStorage
-```
+`AuthService.login()` normalizes the email with `trim().toLowerCase()`, checks the password, rejects
+inactive accounts, and stores the authenticated user's ID. This is demo-only client-side
+authentication; credentials are not sent to a server and seeded passwords are stored as plain text
+in browser state.
 
----
+### Domain Services (`src/services`)
 
-### Example: Authentication
+All domain Services are static classes. They are the boundary for access to domain stores and for
+the domain integrity checks currently implemented.
 
-```text
-User
-   ↓
-LoginView
-   ↓
-UserService.login()
-   ↓
-UserStore
-   ↓
-currentUserId
-   ↓
-Vue Router
-   ↓
-Dashboard
-```
-
----
-
-## Deliverable Summary
-
-| Element | Result |
+| Service | Current public behavior |
 |---|---|
-| **Team Logo** | FinZen Team visual identity |
-| **Final Verbal Model** | Project definition, problem, scope, actors, and benefits |
-| **Class Diagram** | Domain model containing `User`, `Account`, `Activity`, and `Transaction` |
-| **Architecture Diagram** | SPA architecture based on Vue Router, Views, Components, Services, Stores, and local persistence |
+| `AccountService` | `getAll`, `getById`, `create`, `update`, `delete`, `getBalance`, `getTotalBalance` |
+| `ActivityService` | `getAll`, `getById`, `create`, `update`, `delete` |
+| `TransactionService` | `getAll`, `getById`, `create`, `update`, `delete`, `filterTransactions` |
+| `UserService` | `getAll`, `getById`, `updateRole`, `toggleActive` |
 
-FinZen is proposed as a solution for centralizing and simplifying personal finance management through a modular and reactive SPA while maintaining a clear separation between presentation, business logic, and shared application state.
+Important current rules:
+
+- Account and activity queries and mutations are restricted by their `userId` and the active
+  session.
+- Transactions are restricted indirectly through ownership of their account. Creation and updates
+  also require both the selected account and activity to be accessible to the active user.
+- Account/activity names and transaction descriptions are trimmed in their corresponding Service.
+  Account balances and transaction amounts are checked, while transaction account/activity
+  references are verified. The Activity form validates `targetAmount > 0` for UX, but the current
+  `ActivityService` does not repeat that particular check.
+- Timestamps and IDs for new accounts, activities, and transactions are created client-side
+  (`new Date().toISOString()` and `Date.now()`).
+- Transactions are returned newest-first by their `date` field.
+- `filterTransactions()` supports optional activity, account, type, month, and inclusive `from`/`to`
+  ISO-date criteria.
+- Deleting an account removes the transactions associated with that account.
+- Deleting an activity removes the transactions associated with that activity.
+
+### `ReportAnalytics` facade (`src/utils/ReportAnalytics.ts`)
+
+`ReportAnalytics` is not a pure formatter and there is no current `ReportService.ts`. It is a
+documented analytics facade that imports `TransactionService` and `ActivityService`, receives only
+data already scoped to the active user, and centralizes financial calculations used by Dashboard,
+Transactions, Activities, and Reports.
+
+Its current responsibilities include:
+
+- period income, expense, and net-balance summaries;
+- expense totals grouped by activity;
+- monthly income/expense totals and cumulative yearly net balance;
+- available transaction years;
+- budget-versus-actual calculations for expense activities;
+- all-time savings-goal progress;
+- activity progress, with expense budgets measured month-to-date and savings measured all-time.
+
+Chart presentation objects remain in the Views; `ReportAnalytics` returns domain-oriented values,
+not Chart.js configuration.
+
+The other files under `src/utils` are dependency-free helpers or constants:
+`DateRange.ts`, `formatters.ts`, and `constants.ts` (`MONTH_OPTIONS` and `FilterOption`).
+
+### Pinia stores
+
+The domain stores are intentionally thin reactive containers:
+
+| Store ID | State |
+|---|---|
+| `auth` | `currentUserId` |
+| `user` | `users` |
+| `account` | `accounts` |
+| `activity` | `activities` |
+| `transaction` | `transactions` |
+| `theme` | `theme` (`light` or `dark`) |
+
+Stores do not implement domain CRUD, report calculations, or authorization rules. `App.vue` and
+`AppLayout.vue` access the UI-only theme store directly to apply and toggle the visual theme.
+
+## 4. Routing and Access Control
+
+The router defines exactly **13 routes**. View imports are eager and route names for create/edit
+actions use dot notation.
+
+| # | Path | Route name | View | Access | Purpose |
+|---:|---|---|---|---|---|
+| 1 | `/login` | `login` | `LoginView.vue` | Public | Demo-account login; an authenticated user is redirected to Dashboard |
+| 2 | `/` | `dashboard` | `DashboardView.vue` | Authenticated | Current financial overview |
+| 3 | `/transactions` | `transactions` | `TransactionsShowView.vue` | Authenticated | Filter, summarize, graph, edit, and delete transactions |
+| 4 | `/transactions/new` | `transactions.create` | `TransactionFormView.vue` | Authenticated | Create a transaction |
+| 5 | `/transactions/:id/edit` | `transactions.edit` | `TransactionFormView.vue` | Authenticated | Edit an owned transaction |
+| 6 | `/accounts` | `accounts` | `AccountsShowView.vue` | Authenticated | List accounts and their calculated balances |
+| 7 | `/accounts/new` | `accounts.create` | `AccountFormView.vue` | Authenticated | Create an account |
+| 8 | `/accounts/:id/edit` | `accounts.edit` | `AccountFormView.vue` | Authenticated | Edit an owned account |
+| 9 | `/reports` | `reports` | `ReportsView.vue` | Authenticated | Financial reports by selected month/year |
+| 10 | `/activities` | `activities` | `ActivitiesShowView.vue` | **Admin** | Display and manage activities and their progress |
+| 11 | `/activities/new` | `activities.create` | `ActivityFormView.vue` | **Admin** | Create an activity |
+| 12 | `/activities/:id/edit` | `activities.edit` | `ActivityFormView.vue` | **Admin** | Edit an owned activity |
+| 13 | `/users` | `users` | `UsersShowView.vue` | **Admin** | Filter users and manage role/active status |
+
+Every route declares a document title through `RouteMeta`. `/login` is the only route marked
+`public` and uses the blank layout. All remaining routes use `AppLayout`. The router also checks that
+edit routes contain an `:id`; absent identifiers fall back to the relevant list route. The form and
+Service then perform the record-existence and ownership checks.
+
+The authentication guard redirects unauthenticated visitors to `/login` and authenticated visitors
+away from `/login` to the Dashboard. The admin guard redirects a non-admin visitor from routes marked
+`meta.admin` to the Dashboard.
+
+## 5. Current Pages and Features
+
+### Login
+
+- Email/password form with validation feedback and password visibility control.
+- Buttons that populate either seeded demo account.
+- Inactive-account and invalid-credential feedback from `AuthService`.
+
+### Dashboard
+
+- Greeting for the active user.
+- Total calculated account balance.
+- Current-calendar-month income and expense totals and movement counts.
+- Doughnut chart of the current month's expenses by activity.
+- Five most recent transactions and links to create/view transactions.
+
+### Transactions
+
+- Table with account, activity, type, date, amount, and edit/delete actions.
+- Combined filters by activity, account, type, month, and inclusive date range.
+- Income/expense totals for the filtered set and a filtered expense-by-activity bar chart.
+- Shared create/edit form for `income` and `expense` transactions.
+
+### Accounts
+
+- Cards for all accounts owned by the active user.
+- Calculated balance based on the stored balance and account transactions.
+- Create/edit form with the five currently presented account types.
+- Confirmed deletion with cascading removal of account transactions.
+
+### Reports
+
+- Month and year selectors.
+- Period income, expense, and net-balance KPI cards.
+- Cumulative monthly net-balance line chart for the selected year.
+- Budget-versus-actual bar chart and summary table for expense activities.
+- All-time savings-goal radial progress charts.
+
+### Activities (admin routes)
+
+- Expense-budget and savings-goal cards with target, used/saved amount, and progress.
+- Create/edit form for name, type, target amount, and preset/custom color.
+- Expense progress uses the current month through today; savings progress uses all history.
+- Confirmed deletion, implemented by the Service as a cascading removal of associated transactions.
+
+### Users (admin route)
+
+- Total-user and administrator KPI cards.
+- Role filter and typed user table.
+- Confirmed role changes and activation/deactivation.
+- The active administrator's own role and active-state actions are disabled in the table.
+
+### Layout and responsive behavior
+
+`AppLayout.vue` provides the responsive sidebar, route-aware navigation, current-user card, logout,
+mobile overlay/menu, and light/dark theme toggle. Activities and Users navigation entries are only
+shown to administrators. Route guards remain the authorization boundary even when navigation links
+are hidden.
+
+## 6. Component Catalogue
+
+There is no current `GenericTable.vue`. Concrete, typed table components replaced the former generic
+table abstraction.
+
+### Shared components (`src/components/shared`)
+
+| Component | Purpose |
+|---|---|
+| `ChartGraphic.vue` | Reusable Chart.js canvas lifecycle, responsive rendering, and theme handling |
+| `EmptyState.vue` | Icon/title/text empty-state presentation |
+| `RadialProgress.vue` | Theme-aware ApexCharts radial gauge |
+| `SelectorFilter.vue` | Typed select control with `v-model` support |
+| `StatCard.vue` | KPI card with optional icon, trend, and income/expense variant |
+| `TableSkeleton.vue` | Configurable loading rows for HTML tables |
+
+These shared components have no domain-store dependencies and receive their data through typed props
+and emits.
+
+### View-specific and layout components
+
+| Component | Purpose |
+|---|---|
+| `layout/AppLayout.vue` | Authenticated shell, navigation, session actions, responsive menu, and theme |
+| `dashboard/RecentTransactionsTable.vue` | Compact recent-transactions table; resolves display names through account/activity Services |
+| `transactions/TransactionsTable.vue` | Full typed transaction table; emits typed edit/delete events and resolves display names through Services |
+| `reports/BudgetSummaryTable.vue` | Typed budget, actual-spend, and difference table |
+| `users/UsersTable.vue` | Typed user table with role/status actions and self-action protection |
+
+Direct account/activity display lookups in the two transaction table components are a documented
+feature-component trade-off. They live outside `components/shared`; shared components remain
+domain-agnostic.
+
+## 7. Persistence and Demo Data
+
+`PiniaConfig.init()` is installed before the router and mounts a deep watcher over the complete Pinia
+state. It uses the key `finzenState.v2`.
+
+```mermaid
+flowchart LR
+    Start[Application starts] --> Read{finzenState.v2 exists?}
+    Read -- No --> Seed[Create auth plus seeded domain state]
+    Seed --> InitialSave[Save immediately]
+    Read -- Yes --> Hydrate[Parse and hydrate Pinia state]
+    InitialSave --> Watch[Deep-watch Pinia state]
+    Hydrate --> Watch
+    Watch --> Save[Persist every state change]
+```
+
+On a fresh browser profile, the repository currently seeds:
+
+- 2 users;
+- 8 accounts;
+- 14 activities;
+- 80 transactions covering both demo users;
+- an unauthenticated session (`currentUserId: null`).
+
+The theme store defaults to `light` when first created and subsequently participates in the same
+global persistence watcher.
+
+Demo credentials:
+
+| Role | Email | Password | Route scope |
+|---|---|---|---|
+| Administrator | `admin@finzen.app` | `admin123` | All protected pages, including Activities and Users; `/login` redirects to Dashboard while authenticated |
+| Regular user | `user@finzen.app` | `user123` | Dashboard, Accounts, Transactions, Reports, and Login redirect behavior |
+
+Because state is browser-local, clearing `finzenState.v2` (or all site storage) and reloading restores
+the seeders. There is no cross-device synchronization or server backup in this deliverable.
+
+## 8. Source Structure
+
+```text
+frontend/src/
+├── auth/          # Auth store, AuthService, and route guards
+├── assets/        # Global design system and CSS
+├── components/    # Shared, layout, and feature-specific components
+├── dtos/          # Create/Update entity DTO contracts
+├── interfaces/    # Four domain entity contracts
+├── router/        # The 13 routes and route-level metadata checks
+├── seeders/       # Initial demo users, accounts, activities, and transactions
+├── services/      # Four static domain Services
+├── stores/        # Domain and theme Pinia stores
+├── utils/         # Formatters, date ranges, constants, and ReportAnalytics
+├── views/         # Ten routed page components
+├── App.vue        # Blank/authenticated layout selection and theme application
+├── PiniaConfig.ts # Pinia initialization, hydration, seeding, and persistence
+└── main.ts        # Application bootstrap
+```
+
+## 9. Current Scope Boundaries and Known Inconsistency
+
+- This is a frontend demonstration: it has no backend, secure credential storage, server-side
+  authorization, database, registration flow, password recovery, or remote synchronization.
+- IDs generated with `Date.now()` and client-side ownership checks are appropriate for this demo,
+  not a replacement for server-enforced authorization in production.
+- The implementation in `ActivityService.delete()` cascades deletion to associated transactions.
+  `ActivitiesShowView.vue` currently displays confirmation text saying those transactions will not be
+  deleted. The Service behavior documented above is the runtime source of truth; the UI message is a
+  known inconsistency in the current repository.
+
+This page documents the current implementation. Normative contribution rules and code conventions
+are maintained separately in the Wiki's Programming Rules and Coding Style Guide.
