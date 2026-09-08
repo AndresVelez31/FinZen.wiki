@@ -48,7 +48,8 @@ Most people track their finances (if at all) across scattered notes, spreadsheet
 
 The system is modeled around **four domain entities**, matching the interfaces in `src/interfaces/`. Persistence is flat (`localStorage`), so relationships are implemented with foreign keys (`userId`, `accountId`, `activityId`) rather than object references.
 
-<img width="542" height="582" alt="Diagrama de Clases (Desarrollo Web)" src="https://github.com/user-attachments/assets/f9afa6c5-4c9f-4ac8-b23d-1ea824c6d2cd" />
+<img width="542" height="582" alt="Diagrama de Clases (Desarrollo Web)" src="https://github.com/user-attachments/assets/491ff633-ff60-4056-951c-e7d6be5ccc18" />
+
 
 
 
