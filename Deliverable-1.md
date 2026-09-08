@@ -117,7 +117,13 @@ classDiagram
 
 FinZen is deployed as a **static, client-only SPA**: the Vue build output is served by nginx inside a Docker container on a single GCP Compute Engine VM. There is no remote API — after the initial page load, all business logic runs in the browser, and the only persistence is `localStorage`, synchronized through Pinia.
 
-![FinZen architecture diagram]<img width="1600" height="1072" alt="Image" src="https://github.com/user-attachments/assets/63aa819f-9f68-4b9e-98b9-1ff25455002d" />
+<p align="center">
+  <img
+    src="TU_URL_DE_GITHUB_USER_CONTENT"
+    alt="FinZen Architecture Diagram"
+    width="900"
+  />
+</p>
 
 ### Reading the diagram
 
