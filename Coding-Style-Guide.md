@@ -12,7 +12,7 @@ all commands from `frontend/` unless stated otherwise.
 | Mutation DTOs | PascalCase + `DTO` | `CreateAccountDTO`, `UpdateTransactionDTO` |
 | Collection Views | plural domain + `ShowView.vue` | `AccountsShowView.vue`, `UsersShowView.vue` |
 | Create/edit Views | singular domain + `FormView.vue` | `AccountFormView.vue`, `ActivityFormView.vue` |
-| Standalone Views | descriptive PascalCase + `View.vue` | `LoginView.vue`, `DashboardView.vue`, `ReportsView.vue` |
+| Standalone Views | descriptive PascalCase + `View.vue` | `LoginView.vue`, `OverviewView.vue`, `ReportsView.vue` |
 | Vue components | PascalCase | `ChartGraphic.vue`, `TransactionsTable.vue` |
 | Setup Store files | lowercase domain + `store.ts` | `accountstore.ts`, `themestore.ts`, `authstore.ts` |
 | Store composables | `use[Domain]Store` | `useAccountStore`, `useAuthStore` |
