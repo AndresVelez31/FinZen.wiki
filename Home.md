@@ -1,3 +1,11 @@
+<p align="center">
+  <img
+    src="https://raw.githubusercontent.com/wiki/AndresVelez31/FinZen/images/Logo%20FinZen.png"
+    alt="FinZen Team Logo"
+    width="420"
+  />
+</p>
+
 # Welcome to the FinZen Project Wiki
 
 > **FinZen** is a modern Single Page Application (SPA) for personal expense tracking and financial planning, built with Vue 3, TypeScript, Vite, Pinia, and Chart.js.

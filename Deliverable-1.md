@@ -13,7 +13,7 @@ This page presents the four main elements required for the project deliverable:
 
 <p align="center">
   <img
-    src="URL_FINZEN_TEAM_LOGO"
+    src="https://raw.githubusercontent.com/wiki/AndresVelez31/FinZen/images/Logo%20FinZen.png"
     alt="FinZen Team Logo"
     width="650"
   />
