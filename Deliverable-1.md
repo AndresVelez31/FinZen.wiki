@@ -119,7 +119,7 @@ FinZen is deployed as a **static, client-only SPA**: the Vue build output is ser
 
 <p align="center">
   <img
-    src="TU_URL_DE_GITHUB_USER_CONTENT"
+    src="https://github.com/user-attachments/assets/fc4bfe3d-f9d9-4db1-b6ed-8aa03a09d71c"
     alt="FinZen Architecture Diagram"
     width="900"
   />
