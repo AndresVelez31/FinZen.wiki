@@ -11,39 +11,6 @@
 > **FinZen** is a Vue 3 Single Page Application for managing personal accounts,
 > transactions, budgets, savings goals, and financial reports.
 
-## Current project scope
-
-FinZen currently provides:
-
-- Local authentication with active/inactive users and `admin`/`user` roles.
-- User-scoped accounts, activities, and transactions.
-- Account, activity, and transaction create/edit flows.
-- A financial dashboard with current-month indicators and recent transactions.
-- Monthly and annual reports using Chart.js and ApexCharts.
-- Administrative activity management and user role/status management.
-- Pinia state persisted in browser `localStorage` under `finzenState.v2`.
-
-The implemented application contains **13 routes** and **10 page Views**.
-
-## Architecture at a glance
-
-```mermaid
-flowchart LR
-    Router[Vue Router + guards] --> Views
-    Views --> Services[Domain Services]
-    Views --> Analytics[ReportAnalytics facade]
-    Analytics --> Services
-    Services --> Stores[Pinia Stores]
-    Stores --> Storage[localStorage]
-    Layout[App / AppLayout] --> Theme[Theme Store]
-    Router --> Auth[Auth module]
-    Auth --> Stores
-```
-
-Views coordinate presentation state. Domain Services are authoritative for
-business integrity and Store mutations. `ReportAnalytics` is the documented
-analytics-facade exception that composes report data from domain Services.
-
 ## Team members
 
 | Name | GitHub username | Role |
