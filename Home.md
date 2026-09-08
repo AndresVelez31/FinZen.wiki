@@ -36,6 +36,12 @@
    references a renamed or removed element, the latest accepted decision and
    current source code describe the active design.
 
+5. **[Main Application Features](https://github.com/AndresVelez31/FinZen/wiki/Screenshots)**
+   In this page we put the screenshots of the most important sections of our project.
+
+
+
+
 ## Technology stack
 
 | Area | Current implementation |
@@ -54,4 +60,3 @@
 - Repository: [github.com/AndresVelez31/FinZen](https://github.com/AndresVelez31/FinZen)
 - Issues and backlog: [GitHub Issues](https://github.com/AndresVelez31/FinZen/issues)
 - Contribution workflow: [CONTRIBUTING.md](https://github.com/AndresVelez31/FinZen/blob/main/CONTRIBUTING.md)
-- Screenshots: [Main Application Features](https://github.com/AndresVelez31/FinZen/wiki/Screenshots)
