@@ -16,7 +16,7 @@
 | Name | GitHub username | Role |
 |---|---|---|
 | **Andrés Vélez** | [@AndresVelez31](https://github.com/AndresVelez31) | Software Architect & Developer |
-| **Salazar** | [@Salazar1022](https://github.com/Salazar1022) | Fullstack Developer |
+| **Sebastian Salazar** | [@Salazar1022](https://github.com/Salazar1022) | Fullstack Developer |
 | **Nathalia Valentina Cardoza Azuaje** | [@NathaliaValentinaCardozaAzuaje](https://github.com/NathaliaValentinaCardozaAzuaje) | Fullstack Developer |
 
 ## Project documentation
