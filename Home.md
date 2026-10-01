@@ -39,7 +39,16 @@ More than representing the application, the logo gives the team a recognizable i
 3. **[Programming Rules](https://github.com/AndresVelez31/FinZen/wiki/Programming-Rules)**
    Mandatory responsibilities and dependency boundaries for every layer.
 
-4. **[Architecture decisions](https://github.com/AndresVelez31/FinZen/tree/main/docs/decisions)**
+4. **[Deliverable 2 — Full Stack (Vue.js + Nest.js)](https://github.com/AndresVelez31/FinZen/wiki/Deliverable-2)**
+   Class diagram and the general, front-end and back-end architecture diagrams.
+
+5. **[Backend Coding Style Guide](https://github.com/AndresVelez31/FinZen/wiki/Backend-Coding-Style-Guide)**
+   How to use the back-end linter, formatter and build tools.
+
+6. **[Backend Programming Rules](https://github.com/AndresVelez31/FinZen/wiki/Backend-Programming-Rules)**
+   Essential Nest.js programming rules, divided by category.
+
+7. **[Architecture decisions](https://github.com/AndresVelez31/FinZen/tree/main/docs/decisions)**
    Historical and current implementation decisions. When an older decision
    references a renamed or removed element, the latest accepted decision and
    current source code describe the active design.
