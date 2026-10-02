@@ -78,4 +78,4 @@ FinZen is deployed as a **static, client-only SPA**: the Vue build output is ser
 - **`src/interfaces/`** define the domain contracts; **`src/dtos/`** derive `Create/Update` DTOs from those interfaces; both are consumed by services and stores.
 - **`src/utils/`** holds pure helpers (`formatters.ts`, `DateRange.ts`, `ReportAnalytics.ts`, `constants.ts`) used by views and components for formatting and aggregation, with no store/Vue dependencies.
 
-This layered separation (**View → Service → Store → `localStorage`**) is enforced by the [Programming Rules](Programming-Rules).
+This layered separation (**View → Service → Store → `localStorage`**) is enforced by the [Programming Rules (Frontend)](Programming-Rules-(Frontend)).

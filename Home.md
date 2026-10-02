@@ -33,19 +33,19 @@ More than representing the application, the logo gives the team a recognizable i
    Current domain model, routes, authentication, architecture, persistence,
    Services, Stores, Views, and components.
 
-2. **[Coding Style Guide](https://github.com/AndresVelez31/FinZen/wiki/Coding-Style-Guide)**
+2. **[Coding Style Guide (Frontend)](https://github.com/AndresVelez31/FinZen/wiki/Coding-Style-Guide-(Frontend))**
    Current naming, TypeScript, Vue, formatting, import, and quality conventions.
 
-3. **[Programming Rules](https://github.com/AndresVelez31/FinZen/wiki/Programming-Rules)**
+3. **[Programming Rules (Frontend)](https://github.com/AndresVelez31/FinZen/wiki/Programming-Rules-(Frontend))**
    Mandatory responsibilities and dependency boundaries for every layer.
 
 4. **[Deliverable 2 — Full Stack (Vue.js + Nest.js)](https://github.com/AndresVelez31/FinZen/wiki/Deliverable-2)**
    Class diagram and the general, front-end and back-end architecture diagrams.
 
-5. **[Backend Coding Style Guide](https://github.com/AndresVelez31/FinZen/wiki/Backend-Coding-Style-Guide)**
+5. **[Coding Style Guide (Backend)](https://github.com/AndresVelez31/FinZen/wiki/Coding-Style-Guide-(Backend))**
    How to use the back-end linter, formatter and build tools.
 
-6. **[Backend Programming Rules](https://github.com/AndresVelez31/FinZen/wiki/Backend-Programming-Rules)**
+6. **[Programming Rules (Backend)](https://github.com/AndresVelez31/FinZen/wiki/Programming-Rules-(Backend))**
    Essential Nest.js programming rules, divided by category.
 
 7. **[Architecture decisions](https://github.com/AndresVelez31/FinZen/tree/main/docs/decisions)**

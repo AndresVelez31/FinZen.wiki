@@ -38,5 +38,5 @@ repository → entity), the `auth` module with the global guards, and the databa
 
 ## 3. Pages added to the wiki
 
-- [Backend Coding Style Guide](Backend-Coding-Style-Guide)
-- [Backend Programming Rules](Backend-Programming-Rules)
+- [Coding Style Guide (Backend)](Coding-Style-Guide-(Backend))
+- [Programming Rules (Backend)](Programming-Rules-(Backend))

@@ -1,4 +1,4 @@
-# Programming Rules (Back-end)
+# Programming Rules (Backend)
 
 Rules for the Nest.js project in `backend/`. A PR that breaks one is sent back citing the rule
 number.

@@ -1,4 +1,4 @@
-# Coding Style Guide (Back-end)
+# Coding Style Guide (Backend)
 
 The back-end style is enforced with the linter and the formatter chosen for the project. This page
 explains how to use them (option ii of the deliverable).
