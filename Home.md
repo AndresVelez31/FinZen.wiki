@@ -13,8 +13,6 @@
 
 # FinZen Team
 
-Puedes colocar esta descripción debajo del logo:
-
 The **FinZen Team** identity represents collaboration, innovation, and a shared commitment to building clear and reliable solutions. The blue tones communicate trust, responsibility, and technological knowledge, while the green tones represent growth, balance, and financial well-being. The upward line symbolizes the team's continuous improvement and its goal of helping people make better financial decisions.
 
 More than representing the application, the logo gives the team a recognizable identity. It reflects how its members work with one voice, follow the same development standards, and combine their skills to produce consistent, well-prepared, and high-quality results.
