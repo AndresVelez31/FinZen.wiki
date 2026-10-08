@@ -2,6 +2,12 @@
 
 This page contains items 1 to 4 of *Entregable 1 Parte 1 — Proyecto Front-end (SPA)*: team logo, verbal model, domain class diagram, and Front-end architecture diagram for **FinZen**.
 
+> **Note:** this page is a snapshot of Deliverable 1, when FinZen was a client-side SPA persisted in
+> `localStorage` with seeders. Since Deliverable 2 the data lives in the Nest.js API and some names
+> changed (`SignInView`, `*ShowView`, `*Component`, `*Util`). The current state is in
+> [Deliverable 2 — Full Stack](Deliverable-2), the [Programming Rules (Frontend)](<Programming-Rules-(Frontend)>)
+> and the [Programming Rules (Backend)](<Programming-Rules-(Backend)>).
+
 ---
 
 ## 1. Team Logo

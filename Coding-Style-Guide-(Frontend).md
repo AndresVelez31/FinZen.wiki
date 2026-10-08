@@ -1,194 +1,84 @@
-# Coding Style Guide
+# Coding Style Guide (Frontend)
 
-This guide records the conventions used by the current FinZen codebase. Run
-all commands from `frontend/` unless stated otherwise.
+The style is enforced by tools, not by memory. This page says which tool does what, when it runs,
+where it is configured and how to run it. The naming and code conventions are in
+[Programming Rules (Frontend)](<Programming-Rules-(Frontend)>). The back-end has its own page:
+[Coding Style Guide (Backend)](Coding-Style-Guide-(Backend)).
 
-## 1. Naming conventions
+## 1. Tools
 
-| Category | Convention | Current examples |
-|---|---|---|
-| Classes and Services | PascalCase | `AccountService`, `AuthService`, `ReportAnalytics` |
-| Domain interfaces | PascalCase + `Interface` | `AccountInterface`, `TransactionInterface` |
-| Mutation DTOs | PascalCase + `DTO` | `CreateAccountDTO`, `UpdateTransactionDTO` |
-| Collection Views | plural domain + `ShowView.vue` | `AccountsShowView.vue`, `UsersShowView.vue` |
-| Create/edit Views | singular domain + `FormView.vue` | `AccountFormView.vue`, `ActivityFormView.vue` |
-| Standalone Views | descriptive PascalCase + `View.vue` | `LoginView.vue`, `OverviewView.vue`, `ReportsView.vue` |
-| Vue components | PascalCase | `ChartGraphic.vue`, `TransactionsTable.vue` |
-| Setup Store files | lowercase domain + `store.ts` | `accountstore.ts`, `themestore.ts`, `authstore.ts` |
-| Store composables | `use[Domain]Store` | `useAccountStore`, `useAuthStore` |
-| Seeder files/values | lowercase file, camelCase value | `accountseeder.ts`, `accountSeeder` |
-| Variables/functions | descriptive camelCase | `currentUser`, `formatToCOP()` |
-| Immutable module constants | UPPER_SNAKE_CASE | `STORAGE_KEY`, `MONTH_OPTIONS`, `ROUTES_REQUIRING_ID` |
-| CSS classes | kebab-case | `page-header`, `row-actions` |
+Every command below runs from the `frontend/` folder.
 
-Service CRUD methods do not repeat the entity name because the class already
-provides that context:
+### 1.1 Code formatting (Prettier)
 
-```typescript
-AccountService.getAll();
-AccountService.getById(id);
-AccountService.create(createAccountDTO);
-AccountService.update(updateAccountDTO);
-AccountService.delete(id);
-```
-
-Use specific names for non-CRUD operations, such as `getBalance`,
-`getTotalBalance`, `filterTransactions`, `updateRole`, and `toggleActive`.
-
-## 2. TypeScript conventions
-
-### Strict compiler options
-
-`tsconfig.app.json` extends Vue's DOM strict configuration and explicitly uses:
-
-- `noUncheckedIndexedAccess: true`
-- `exactOptionalPropertyTypes: true`
-- `verbatimModuleSyntax: true`
-- `isolatedModules: true`
-- `noEmit: true`
-
-Do not introduce `any` without a documented interoperability reason. Prefer
-domain interfaces, local presentation interfaces, generics, or `unknown` with
-safe narrowing.
-
-### Type-only imports
-
-Use `import type` for contracts. Source imports keep the `.js` suffix expected
-by the project's ESM/TypeScript setup:
-
-```typescript
-import type { TransactionInterface } from '@/interfaces/TransactionInterface.js';
-import { TransactionService } from '@/services/TransactionService.js';
-```
-
-### DTOs derived from domain interfaces
-
-Create DTOs omit generated and ownership fields as appropriate. Update DTOs
-make editable fields optional while keeping `id` required:
-
-```typescript
-export type CreateAccountDTO = Omit<
-  AccountInterface,
-  'id' | 'userId' | 'createdAt' | 'updatedAt'
->;
-
-export type UpdateAccountDTO = Partial<
-  Omit<AccountInterface, 'id' | 'userId' | 'createdAt' | 'updatedAt'>
-> & {
-  id: number;
-};
-```
-
-DTOs that represent operation results may define their own explicit contract;
-the derivation rule applies to entity mutation DTOs.
-
-## 3. Vue conventions
-
-- Use Single File Components with `<script setup lang="ts">`.
-- Use the Composition API (`ref`, `computed`, and `watch`).
-- Keep route/page components under `src/views/`.
-- Use one `FormView` for both create and edit modes when the fields and layout
-  are shared.
-- Use `computed` for derived presentation values instead of duplicating them
-  in mutable state.
-- Type props and emits with TypeScript generic declarations.
-- Keep chart-library configuration in the consuming View; analytics methods
-  return plain domain/report data.
-- User-facing copy is currently Spanish; source-code identifiers are English.
-
-Views may perform lightweight required-field validation to provide immediate
-feedback. Domain Services remain authoritative: they validate integrity,
-sanitize persisted strings, enforce ownership, and perform mutations.
-
-## 4. Layer-specific style
-
-### Services
-
-- Implement domain and authentication Services as classes with static methods.
-- Use guard clauses and descriptive parameter names.
-- Throw for invalid domain state when the calling flow expects exceptions;
-  authentication returns its documented discriminated result.
-- Services may import Stores, interfaces, DTOs, and pure utilities, but never
-  Vue components.
-
-### Stores
-
-- Use Pinia Setup Store syntax.
-- Keep Stores as small reactive state containers.
-- Do not add domain validation, routing, or report calculations to Stores.
-
-### Utilities and analytics
-
-`Formatters` and `DateRange` are pure utilities. `ReportAnalytics` is an
-explicitly documented exception: it is an analytics facade located under
-`src/utils/` that composes domain Services and performs report aggregations.
-It must not mutate Stores directly or return Chart.js/ApexCharts configuration.
-
-### Components
-
-- `src/components/shared/` contains domain-agnostic presentation primitives;
-  they receive prepared values through props and communicate through emits or
-  slots.
-- View-specific component folders may use domain interfaces and Services for
-  display lookups when documented, as the transaction table components do.
-- Layout components may coordinate navigation, authentication, and UI-only
-  theme state.
-
-## 5. Formatting
-
-The active `.prettierrc.json` is:
-
-```json
-{
-  "semi": true,
-  "singleQuote": true,
-  "printWidth": 100,
-  "trailingComma": "all",
-  "tabWidth": 2
-}
-```
-
-Format the source tree with:
+- **What it checks:** formatting only (single quotes, semicolons, 2 spaces, 100 columns, trailing
+  commas). It formats the files in `src/`.
+- **Config:** `.prettierrc.json`.
+- **Modifies files:** yes, `--write` rewrites them.
+- **When:** while coding (or on save) and before every commit.
 
 ```bash
+cd frontend
 npm run format
 ```
 
-The current script writes files under `src/`; it does not format every file in
-the `frontend/` directory.
+### 1.2 Linting (OXLint and ESLint)
 
-## 6. Quality commands
+Two linters run one after the other. `npm run lint` runs both and **modifies files** (`--fix`);
+`npm run check:lint` runs both and **only reports**.
 
-The package scripts are:
+- **OXLint:** the fast first pass (unused code, suspicious patterns, Vue plugin). Config:
+  `.oxlintrc.json`. Script: `npm run lint:oxlint`.
+- **ESLint for Vue and TypeScript:** Vue rules and TypeScript rules. Config: `eslint.config.ts`.
+  Script: `npm run lint:eslint`. It uses `eslint-plugin-vue` (`flat/essential`) and
+  `@vue/eslint-config-typescript`. `eslint-plugin-oxlint` turns off the rules OXLint already
+  covers, and `eslint-config-prettier` turns off the formatting rules, so Prettier is the only one
+  that formats.
+- **When:** `npm run lint` while coding and before every commit (review the diff it leaves).
+  `npm run check:lint` is what CI runs: a lint error fails the PR instead of being rewritten
+  silently.
 
 ```bash
-npm run type-check  # vue-tsc --build
-npm run lint        # OXLint, then ESLint; both run with --fix
-npm run format      # Prettier writes src/
-npm run build       # type-check and Vite production build
+cd frontend
+npm run lint          # OXLint + ESLint, with --fix
+npm run check:lint    # OXLint + ESLint, no changes (CI)
 ```
 
-For a read-only local review, use:
+### 1.3 Type checking (vue-tsc)
+
+- **What it checks:** types in `.ts` and `.vue` files (strict mode).
+- **Config:** `tsconfig.app.json` and the other `tsconfig*.json` files.
+- **Modifies files:** no.
+- **When:** before every commit. `npm run build` runs the type check and then `vite build`, and CI
+  runs it too.
 
 ```bash
-npx oxlint .
-npx eslint . --no-cache
-npx prettier --check src/
-npx vue-tsc --noEmit --composite false --incremental false -p tsconfig.app.json
+cd frontend
+npm run type-check
+npm run build
 ```
 
-Do not claim a clean quality gate unless all required checks pass. At the
-2026-09-08 documentation review baseline, vue-tsc and OXLint pass, while
-ESLint reports 8 errors and Prettier reports 58 source files requiring
-formatting. These are tracked implementation debts, not alternative style
-rules.
+### 1.4 Unit tests (Vitest)
 
-## 7. Clean-code principles
+- **What it checks:** unit tests of services and utils in `tests/`.
+- **Config:** `vitest.config.ts`.
+- **Modifies files:** no.
+- **When:** before every commit and in CI.
 
-1. Give each class, function, and component one clear responsibility.
-2. Prefer guard clauses over deeply nested conditionals.
-3. Remove unused code and stale generated artifacts.
-4. Keep comments focused on intent, trade-offs, or non-obvious behavior.
-5. Keep presentation transformations separate from domain calculations.
-6. Update this Wiki and the relevant decision record whenever an architectural
-   exception or naming convention changes.
+```bash
+cd frontend
+npm run test:unit
+```
+
+### 1.5 Before every commit
+
+```bash
+cd frontend
+npm run format
+npm run lint
+npm run type-check
+npm run test:unit
+```
+
+CI (`build-test`, `backend` and `docker` in `.github/workflows/ci.yml`) runs on every PR to `main`
+and must be green to merge. `build-test` runs `check:lint`, `test:unit` and `build`.

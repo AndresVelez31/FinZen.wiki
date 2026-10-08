@@ -1,205 +1,116 @@
-# Programming Rules & Architecture Standards
+# Programming Rules (Frontend)
 
-This document defines the mandatory programming rules for the current **FinZen** codebase. It reflects the architecture established by the repository and its accepted ADRs. A defect or an accidental inconsistency in the implementation does not become a rule unless an ADR explicitly accepts it.
+Rules the team applies in every PR. A PR that breaks one is sent back citing the rule number.
+The back-end rules are in [Programming Rules (Backend)](<Programming-Rules-(Backend)>).
 
-The main dependency direction is:
+## Views (`src/views/`)
 
-```text
-Views -> Services -> Stores -> localStorage
-Views -> ReportAnalytics -> Domain Services
-Feature components -> Services (read-only lookups when needed)
-Shared components -> props / emits only
-```
+1. `<script setup lang="ts">` only; no Options API.
+2. A view never imports a store or axios: it only talks to services.
+3. Data is loaded only inside `onMounted(async () => { ... })` into `ref`s, wrapped in
+   `try/catch`; never with a top-level `await` in `<script setup>`. Event handlers that call the
+   API (`submit`, `delete...`) are `async`, `await` the service inside `try/catch` and show the
+   error with SweetAlert2. After a delete the list on screen is updated without reloading it.
+4. Everything shown that depends on loaded data is a `computed`.
+5. Forms validate their fields before calling the service (the API validates again).
 
----
+## Services (`src/services/`)
 
-## 1. Routes and navigation (`src/router/`)
+6. A service only does CRUD with the API. It `extends BaseService`, has only static methods, each
+   with an explicit access modifier (`public static`, `protected static` or `private static`), and
+   keeps its route in `private static readonly PATH`. `AuthService` also exposes the session
+   (`getCurrentUser`, `isAuthenticated`, `isAdmin`), because views cannot read stores.
+   `AuthService.signIn()` and `AuthService.signUp()` (used by `SignInView` and
+   `SignUpView`, which share `AuthLayoutComponent`) both start the session with the tokens
+   the API returns.
+7. `BaseService` is the only place with the axios `try/catch`, the base URL, the
+   `Authorization` header. Services never repeat them. A `401` with both tokens renews them once
+   with the refresh token (one renewal shared by concurrent requests, because a refresh token is
+   single use) and retries the request; if the renewal fails, or any other `401` with a token
+   arrives, the session ends. `AuthService.signOut()` ends the local session first and then
+   revokes the refresh token.
+8. Every function that returns a promise is `async` and uses `await`
+   (`return await this.httpGet(...)`): `getAllByUserId`, `getByIdAndUserId`, `create`, `update`,
+   `delete` (`UserService` keeps `getAll` and `update`: it lists every user for the administrator).
+9. Calculations over data a view already loaded (filters, totals, progress) live in one util per
+   service (`AccountUtil`, `ActivityUtil`, `TransactionUtil`) and receive that data as parameters.
 
-1. Every page route must use a dedicated View component.
-2. Page components must end in `View`:
-   - `<Entity>ShowView.vue` is the collection screen. FinZen deliberately uses `Show`, not `Index`.
-   - `<Entity>FormView.vue` is shared by the create and edit routes.
-   - Purpose-specific pages use names such as `OverviewView.vue`, `LoginView.vue`, or `ReportsView.vue`.
-3. Use `createWebHistory(import.meta.env.BASE_URL)`.
-4. Every route must define a typed `meta.title`.
-5. Route names for entity actions use dot notation, such as `accounts.create` and `accounts.edit`; the collection route keeps the entity name, such as `accounts`.
-6. Authentication and authorization are enforced by the dedicated `authGuard` and `adminGuard` from `src/auth/guards.ts`.
-7. Administrative routes must set `meta.admin: true`. At present, the Activities and Users areas are administrative.
-8. Route concerns that are not authentication concerns, such as setting the document title or validating a required `:id`, remain in the router.
-9. A form that reads a route parameter must support Vue Router reusing the same component instance. Derive create/edit state from the route and reload the form reactively, following the existing `computed` plus `watch(..., { immediate: true })` pattern.
-10. Use `router.push()` or `<RouterLink>` for application navigation. Do not use `window.location.href` for internal routes.
+## Stores (`src/stores/`)
 
----
+10. Only the session (`authstore`: access token, refresh token and current user) and the theme
+    (`themestore`).
+11. No logic inside a store.
 
-## 2. Domain Services (`src/services/`)
+## Interfaces, DTOs, enums, utils
 
-1. Domain Services are static classes. The current domain services are `AccountService`, `ActivityService`, `TransactionService`, and `UserService`.
-2. CRUD method names do not repeat the entity already named by the class:
+12. Every interface lives in `src/interfaces/`, one per file, named `<Name>Interface`: the four
+    entities of the class diagram, the derived shapes (rows, totals, progress, token pair, filter
+    options) and the ones a single view needs (form errors, nav items). None is declared inside a
+    `.vue` file or a service.
+13. DTOs are derived from interfaces with `Omit`, `Pick` and `Partial`, never redeclared.
+14. Fixed option lists and shared constants go in `src/enums/constants.ts`.
+15. Utils are pure classes named `<Name>Util`: no stores, no API, no side effects. Their methods
+    are `public static` (or `private static` for internal helpers) and start with a verb that says
+    what they do (`calculate`, `sum`, `filter`, `build`, `extract`...), never `get`
+    (`AccountUtil.calculateBalance`, not `getBalance`).
 
-   ```typescript
-   export declare class AccountService {
-     static getAll(): AccountInterface[];
-     static getById(id: number): AccountInterface | undefined;
-     static create(dto: CreateAccountDTO): AccountInterface;
-     static update(dto: UpdateAccountDTO): AccountInterface | undefined;
-     static delete(id: number): void;
-   }
-   ```
+## Components (`src/components/`)
 
-3. Use descriptive specialized names when an operation is not generic CRUD, for example `getBalance`, `getTotalBalance`, `filterTransactions`, `updateRole`, and `toggleActive`.
-4. Services are the authoritative integrity boundary. They must enforce domain validation, ownership, sanitization, and cross-entity side effects even when a View already validates the same input for immediate feedback.
-5. Account, Activity, and Transaction operations must be scoped to the authenticated user. A Transaction is owned indirectly through its Account.
-6. Services may read and mutate Pinia Stores. Views must not bypass a Service to read or mutate domain state.
-7. Any cascading operation belongs in a Service. Confirmation text in the UI must accurately describe the side effects implemented by that Service.
-8. Services must not import Vue components, build presentation objects, render HTML, or control the router.
-9. Chart.js/ApexCharts configuration is presentation data and does not belong in a domain Service.
+16. Typed props with `defineProps<{ ... }>()` and typed `defineEmits`; no direct service calls in
+    shared components.
 
----
+## Routing and security
 
-## 3. Authentication (`src/auth/`)
+17. Every route has `meta.title`; private routes pass the auth guard and `/activities` and
+    `/users` also need the `admin` role. `/sign-in` and `/sign-up` are public.
+18. Navigate with `router.push()` or `<RouterLink>`, never `window.location`.
+19. The browser only hides what the user cannot do; the API is the one that enforces it.
 
-1. Session concerns are separate from the User domain service:
-   - `authstore.ts` holds only `currentUserId`.
-   - `AuthService.ts` owns `login`, `logout`, `getCurrentUser`, `isAuthenticated`, and `isAdmin`.
-   - `guards.ts` owns route authentication and administrator checks.
-2. Do not move login or session state back into `UserService` or `userstore`.
-3. Views and layout components access the current session through `AuthService`, not by reading `authstore` directly.
-4. Domain Services may read `useAuthStore().currentUserId` directly when applying ownership rules. This follows the established Service-to-Store dependency and avoids coupling sibling Services.
-5. Authentication and administrator authorization are separate guards and must remain independently testable.
+## Environment
 
----
+20. The API URL comes from `VITE_API_BASE_URL` (`.env`, see `.env.example`). `.env` is never
+    committed.
 
-## 4. Views (`src/views/`)
+## Naming
 
-1. Views are Vue Single File Components using `<script setup lang="ts">`. Do not use the Options API.
-2. Views coordinate presentation: local form/filter state, service calls, dialogs, route navigation, and chart-specific configuration.
-3. Views must not access domain or authentication Stores directly.
+21. Names follow this table and are explicit: `transaction`, not `t`; `filterRole`, not `fRole`;
+    `activitiesProgress`, not `cards`.
 
-   ```typescript
-   // Prohibited: bypasses the domain layer
-   const accountStore = useAccountStore();
-   accountStore.accounts.push(account);
+| Element | Convention | Example |
+| --- | --- | --- |
+| View (lists all records) | `<Entity>ShowView.vue` | `TransactionsShowView.vue` |
+| View (create and edit) | `<Entity>FormView.vue` | `AccountFormView.vue` |
+| Component | `<Name>Component.vue` | `StatCardComponent.vue` |
+| Service | `<Entity>Service` class, same file name; route in `PATH` | `AccountService.ts` |
+| Interface | `<Name>Interface`, one per file in `src/interfaces/` | `TransactionInterface.ts` |
+| DTO | `<Action><Entity>DTO` | `CreateAccountDTO`, `UpdateUserDTO` |
+| Util | `<Name>Util` class; one `<Entity>Util` per service for what is not CRUD | `FormattersUtil`, `TransactionUtil` |
+| Store | `use<Name>Store` in `<name>store.ts` | `useAuthStore` in `authstore.ts` |
+| Constant list | `UPPER_SNAKE_CASE` in `enums/constants.ts` | `MONTH_OPTIONS` |
+| Variables and functions | `camelCase`, full words, verb for functions | `filterRole`, `deleteAccount()` |
 
-   // Required
-   AccountService.create(dto);
-   ```
+## TypeScript and file layout
 
-4. A View may perform lightweight validation for UX, such as showing required-field feedback before submission, and may normalize local input while constructing a DTO. That validation is not authoritative: the receiving Service must independently protect domain integrity and ownership.
-5. Business calculations, cross-entity aggregation, ownership decisions, and cascading mutations do not belong in Views. Delegate them to a domain Service or, for the reporting use cases described below, to `ReportAnalytics`.
-6. Views may map domain results into presentation-only structures, such as chart labels, datasets, colors, and component row props.
-7. Prefer `computed` for derived presentation values instead of copying them into mutable refs.
-8. Data screens must represent the states that genuinely apply to their operation:
-   - content/success when data is available;
-   - empty when a valid result contains no records;
-   - error when an operation fails;
-   - loading or saving only while real work is pending.
-
-   Do not add artificial lifecycle reads or a loading state solely to force evaluation of synchronous computed values.
-9. Views must display actionable failures instead of silently ignoring a failed `create`, `update`, or `delete` operation.
-
----
-
-## 5. Components (`src/components/`)
-
-Components follow different dependency rules according to their role.
-
-### 5.1 Shared components (`src/components/shared/`)
-
-1. Shared components are domain-agnostic presentation primitives, such as `ChartGraphic`, `EmptyState`, `RadialProgress`, `SelectorFilter`, `StatCard`, and `TableSkeleton`.
-2. They receive data through typed props and communicate actions through typed emits.
-3. They must not import domain Services or Stores, mutate application state, or contain entity-specific rules.
-4. Define props and emits with TypeScript types:
-
-   ```typescript
-   interface Props {
-     rows: number;
-     columns: number;
-   }
-
-   const props = defineProps<Props>();
-   const emit = defineEmits<{
-     select: [id: number];
-   }>();
-   ```
-
-### 5.2 Feature components (`src/components/<feature>/`)
-
-1. Feature components may be strongly typed for their domain, as are the tables under `overview/`, `transactions/`, `users/`, and `reports/`.
-2. Actions that require orchestration or mutation should be emitted to the owning View.
-3. A feature component may use a Service for a read-only display lookup when the View would otherwise duplicate that lookup. It must not read a Store directly or move business mutations out of the Service layer.
-4. New joined/read-model data should preferably be prepared by a Service when that avoids repeated per-row lookups. Do not expand the existing table lookup trade-off without evaluating that option.
-
-### 5.3 Layout components (`src/components/layout/`)
-
-1. Layout components may use `AuthService` for session-aware navigation.
-2. `AppLayout` and `App.vue` may access `useThemeStore` directly. Theme is cross-cutting UI state with a trivial mutation and does not require a domain Service.
-
----
-
-## 6. Stores and persistence
-
-1. Use Pinia Setup Stores exclusively.
-
-   ```typescript
-   export const useTransactionStore = defineStore('transaction', () => {
-     const transactions = ref<TransactionInterface[]>([]);
-     return { transactions };
-   });
-   ```
-
-2. Domain Stores are lean reactive state containers. They must not contain business calculations, form validation, dialogs, or router redirects.
-3. Seed data belongs in `src/seeders/`, not inside Views, Services, or Store definitions.
-4. `authstore` lives in `src/auth/` because it is session infrastructure, while `themestore` lives in `src/stores/` because it is global UI state.
-5. `PiniaConfig.ts` is responsible for hydrating, seeding, and persisting Pinia state through the versioned storage key. Feature code must not independently duplicate that `localStorage` persistence.
-6. A persisted state-shape change must either include a safe migration or intentionally bump the storage key.
-
----
-
-## 7. Interfaces and DTOs
-
-1. Domain entities have strict interfaces under `src/interfaces/`: `UserInterface`, `AccountInterface`, `ActivityInterface`, and `TransactionInterface`.
-2. Interfaces define type contracts only; they contain no executable code.
-3. Create and Update DTOs under `src/dtos/` derive their editable fields from the domain interface with `Omit` and `Partial` instead of duplicating those fields manually.
-4. Update DTOs require `id` and make the remaining editable fields partial:
-
-   ```typescript
-   export type UpdateAccountDTO = Partial<
-     Omit<AccountInterface, 'id' | 'userId' | 'createdAt' | 'updatedAt'>
-   > & {
-     id: number;
-   };
-   ```
-
-5. UI-only shapes and query criteria are not domain entities. Keep them close to their consumer, as with `FilterOption`, `TransactionFilterCriteria`, and `SummaryRow`.
-6. Do not add unused DTOs or speculative types without a real consumer.
-
----
-
-## 8. Utilities and reporting analytics (`src/utils/`)
-
-1. Utilities are pure and dependency-free by default. `Formatters` and `DateRange` accept values and return results without reading Stores or application state.
-2. Constant data and type-only exports, such as `MONTH_OPTIONS` and `FilterOption`, remain plain exports; they do not need an artificial utility class.
-3. `ReportAnalytics` is the one documented exception to the pure-utility rule. It is an analytics facade over `TransactionService` and `ActivityService`, not a domain Service tied one-to-one to an entity.
-4. `ReportAnalytics` may perform reporting and cross-entity aggregations and may call domain Services. It must not access Stores directly, mutate domain state, use the router, or build framework-specific chart configuration.
-5. Views consume the plain data returned by `ReportAnalytics` and build presentation-specific objects from it.
-6. Any new exception to the normal utility dependency direction requires an explicit ADR; it must not be inferred from an unrelated implementation defect.
-
----
-
-## 9. Environment configuration
-
-1. Add an environment variable only when the value genuinely changes by deployment environment. Do not create `.env` files merely to satisfy a checklist.
-2. Client-visible custom Vite variables must use the `VITE_` prefix and be read through `import.meta.env`.
-3. Never place secrets in frontend environment variables: values bundled by Vite are visible to the browser.
-4. If custom environment keys are introduced, commit a `.env.example` containing safe placeholder values and ignore local files that contain real deployment values.
-5. Vite's built-in `import.meta.env.BASE_URL` does not by itself require a project `.env` file.
-
----
-
-## 10. Review and quality policy
-
-1. New work must preserve the dependency boundaries in this document and the latest applicable ADR.
-2. Run the repository's type check, build, lint, and formatting checks before merging. Do not describe a check as passing when it still reports errors.
-3. Remove dead code, unused imports, obsolete comments, and speculative abstractions.
-4. A deliberate architectural trade-off must be recorded in an ADR. A bug, misleading UI message, or pre-existing lint failure is not an architectural exception.
-5. When implementation, Wiki, and an accepted ADR conflict, review the dates and scope of the ADRs, correct stale documentation, and open a code fix for genuine defects.
+22. Strict mode (`strict`, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`,
+    `verbatimModuleSyntax`); `import type` for anything that is only a type; imports end in `.js`
+    even when the file is `.ts` (`'@/services/AccountService.js'`); no `any` (use `unknown` and a
+    local cast when a library forces it).
+23. Every `.ts` and `.vue` file splits its imports in two blocks: `// External imports` (packages:
+    `vue`, `axios`, `vitest`...) and `// Internal imports` (`@/...` and relative paths), separated
+    by a blank line. A block without imports has no comment. Inside each block, imports are sorted
+    alphabetically by path; a value import goes before a type import of the same path. `.ts` files
+    put `// Exports` above what they export (above its comments and decorators).
+24. `<script setup>` blocks use these section comments, in this order and only when the section
+    has content: `// External imports`, `// Internal imports`, `// Types`, `// Props` /
+    `// Emits`, `// Variables`, `// Reactive variables`, `// Selectors`, `// Computed`,
+    `// Actions`, `// Watchers`, `// Lifecycle`.
+    - `Variables`: values that are not reactive on their own: `useRoute()`, `useRouter()`,
+      constants and `let` variables the template never reads (`chartInstance`).
+    - `Reactive variables`: everything declared with `ref()`: API data, form fields, UI state.
+    - `Selectors`: what feeds a filter or a picker: its options and the value the user picks
+      (`filterRole`, `selectedMonth`). Option lists that never change and are shared go in
+      `enums/constants.ts` (`MONTH_OPTIONS`) instead.
+    - `Computed`: every other value declared with `computed()`.
+    - `onMounted` always goes last, never between variables.
+25. Comments are in English (Spanish only in text the user sees) and explain *why* (a domain rule,
+    a workaround), never repeat what the code says.

@@ -8,8 +8,8 @@
 
 # Welcome to the FinZen Project Wiki
 
-> **FinZen** is a Vue 3 Single Page Application for managing personal accounts,
-> transactions, budgets, savings goals, and financial reports.
+> **FinZen** is a full stack application for managing personal accounts, transactions, budgets,
+> savings goals, and financial reports: a Vue 3 SPA backed by a Nest.js REST API with TypeORM and SQLite.
 
 # FinZen Team
 
@@ -27,31 +27,35 @@ More than representing the application, the logo gives the team a recognizable i
 
 ## Project documentation
 
-1. **[Deliverable 1 — Current Architecture & Scope](https://github.com/AndresVelez31/FinZen/wiki/Deliverable-1)**
-   Current domain model, routes, authentication, architecture, persistence,
-   Services, Stores, Views, and components.
+1. **[Deliverable 1 — Base Architecture & Scope](https://github.com/AndresVelez31/FinZen/wiki/Deliverable-1)**
+   Team logo, verbal model, domain class diagram and architecture of the first, client-side
+   version (snapshot of Deliverable 1).
 
 2. **[Coding Style Guide (Frontend)](https://github.com/AndresVelez31/FinZen/wiki/Coding-Style-Guide-(Frontend))**
-   Current naming, TypeScript, Vue, formatting, import, and quality conventions.
+   How to use the style tools: Prettier, OXLint + ESLint, vue-tsc and Vitest (what each checks,
+   config, when to run it).
 
 3. **[Programming Rules (Frontend)](https://github.com/AndresVelez31/FinZen/wiki/Programming-Rules-(Frontend))**
-   Mandatory responsibilities and dependency boundaries for every layer.
+   Rules by layer (views, services, stores, interfaces, DTOs, components, routing, environment),
+   plus naming, TypeScript and file layout.
 
 4. **[Deliverable 2 — Full Stack (Vue.js + Nest.js)](https://github.com/AndresVelez31/FinZen/wiki/Deliverable-2)**
    Class diagram and the general, front-end and back-end architecture diagrams.
 
 5. **[Coding Style Guide (Backend)](https://github.com/AndresVelez31/FinZen/wiki/Coding-Style-Guide-(Backend))**
-   How to use the back-end linter, formatter and build tools.
+   How to use the style tools in the Nest.js project: Prettier, type-aware OXLint, the TypeScript
+   build and migrations.
 
 6. **[Programming Rules (Backend)](https://github.com/AndresVelez31/FinZen/wiki/Programming-Rules-(Backend))**
-   Essential Nest.js programming rules, divided by category.
+   Rules for modules, controllers, services, entities, migrations and security, plus naming and
+   code style.
 
 7. **[Architecture decisions](https://github.com/AndresVelez31/FinZen/tree/main/docs/decisions)**
    Historical and current implementation decisions. When an older decision
    references a renamed or removed element, the latest accepted decision and
    current source code describe the active design.
 
-5. **[Main Application Features](https://github.com/AndresVelez31/FinZen/wiki/Screenshots)**
+8. **[Main Application Features](https://github.com/AndresVelez31/FinZen/wiki/Screenshots)**
    In this page we put the screenshots of the most important sections of our project.
 
 
@@ -68,7 +72,11 @@ More than representing the application, the logo gives the team a recognizable i
 | Charts | Chart.js 4 and ApexCharts 7 through `vue3-apexcharts` |
 | UI feedback | SweetAlert2 and `lucide-vue-next` |
 | Styling | Project CSS and Tailwind CSS Vite integration |
-| Quality | vue-tsc, OXLint, ESLint, and Prettier |
+| Quality | vue-tsc, OXLint, ESLint, Prettier, and Vitest |
+| Backend | Nest.js 12, TypeORM 1 and SQLite (`better-sqlite3`) |
+| Authentication | `@nestjs/authentication` (JWT access and refresh tokens, scrypt) |
+| HTTP client | axios, wrapped by `BaseService` |
+| Deployment | Multi-stage Docker images (Nginx + Node) and GitHub Actions CI |
 
 ## Quick links
 
